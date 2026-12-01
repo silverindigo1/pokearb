@@ -684,46 +684,46 @@
   "If-None-Match": "W/\"4685-kEemZpbCPj90lX/Z0QwotY7X/Cw\""
  },
  "https://aquitaz.se/collections/pokemon-elite-trainer-boxes-etbs/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:43a83f5fb802552d2f262fdafa8bff3e18107eaa8b0f2e4f23781fa6ede982e8\""
+  "If-None-Match": "W/\"sfr:computation:v2:6a73ac7b3166d9e0d4db2bde5a58559a992505b3cfcce0131aabf23de17011b8\""
  },
  "https://aquitaz.se/collections/pokemon-kort-boxes-display-boxes-booster-packs/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:93fab0062b5eab8af219659bd9ce39deb5d40ba295168a6f7c1008a24127da33\""
+  "If-None-Match": "W/\"sfr:computation:v2:83947eee607e5b5aac7ad7c73498339d0acb50facf6d256fe1dd13128e5fd044\""
  },
  "https://baruzcard.it/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:9fa355620697336e56348e81cea9b2789e92678c074a703cf8298f01754521a5\""
+  "If-None-Match": "W/\"sfr:computation:v2:fc3d4080848e454cd7de2b553737c1e42a7f648d7798cdfab8f1e38c6d545614\""
  },
  "https://baruzcard.it/products.json?limit=250&page=10": {
-  "If-None-Match": "W/\"sfr:computation:v2:23584b9be98b29358071456037d3dbf1a6239abd24edea5b069059287877aa3d\""
+  "If-None-Match": "W/\"sfr:computation:v2:ddabdf25b733351c43fb5afbf5ca91e88c9bc616645aeac1b759e43f50e4de3d\""
  },
  "https://baruzcard.it/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:5a538be3b41894e5fa4e5b8d59455e6478a4a1427c610758fa39510db14059ec\""
+  "If-None-Match": "W/\"sfr:computation:v2:c1dceb5f9908cc4837f3d682c8878720f98af82c8e60eb0b9b23fc97f49d7937\""
  },
  "https://baruzcard.it/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:ee8477ba359dbbd46504ca78ea53d6ad21ee76ffd7e2928fb4ce1f2d690b63d4\""
+  "If-None-Match": "W/\"sfr:computation:v2:7be8f7e91bebbac2034efede81c94d2fca858b74daf5d299f3f0b726ad867461\""
  },
  "https://baruzcard.it/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:3e32f0e725d9ced3efaab869b3b846da03f9c83d26e48d19cd139b26320a1aa2\""
+  "If-None-Match": "W/\"sfr:computation:v2:68b492e565e02d5b42b9e118d9d8eff1823bdc5667b2615401cf8fe5f1304c17\""
  },
  "https://baruzcard.it/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:c7ac699d8d1f15016cde03de817c8d89a2fa569e9a1cb041b3e839bc53c8f0d8\""
+  "If-None-Match": "W/\"sfr:computation:v2:b8ba58163f05d7e133487782c30c64a48b34e7144dc430b18f2bdfcebdc62bae\""
  },
  "https://baruzcard.it/products.json?limit=250&page=6": {
-  "If-None-Match": "W/\"sfr:computation:v2:720b19551dcfb9667b82c87113979541653eab5ad68318b212e34b301de64a8d\""
+  "If-None-Match": "W/\"sfr:computation:v2:ab7ae8465a556505ca6c963262c279b20a0821874e3b769e8d042aa0f2d18fe1\""
  },
  "https://baruzcard.it/products.json?limit=250&page=7": {
-  "If-None-Match": "W/\"sfr:computation:v2:27ba6c122317af42c54b5705a19bfa984c084a562710cd9908707f8e3cd73a44\""
+  "If-None-Match": "W/\"sfr:computation:v2:049919b962dbcedf1d5d8fab4b28b0929168c749567f853cb698b1528858af24\""
  },
  "https://baruzcard.it/products.json?limit=250&page=8": {
-  "If-None-Match": "W/\"sfr:computation:v2:b05eca0a9475d6722ac34dfa2dfb4dc3bd963cc5d36d315121944d5ee6eaae4f\""
+  "If-None-Match": "W/\"sfr:computation:v2:b97419b3a4bfd1ea2e954a2aabfec9a6e16d7289d363b8b549b4413296a48487\""
  },
  "https://baruzcard.it/products.json?limit=250&page=9": {
-  "If-None-Match": "W/\"sfr:computation:v2:061e61f2b01405d30ee2df23a254443b5a961ef9be5379e79a44143dc8ba8088\""
+  "If-None-Match": "W/\"sfr:computation:v2:357d6bc5e5980ee3fc928c980c0acacd011a74e8db7fc50446363c7be0529ef5\""
  },
  "https://blazes.dk/wp-json/wc/store/v1/products?per_page=100&page=1&orderby=id&order=asc&category=1740,1741": {
-  "If-Modified-Since": "Sun, 29 Nov 2026 22:32:13 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 20:06:44 GMT"
  },
  "https://blazes.dk/wp-json/wc/store/v1/products?per_page=100&page=2&orderby=id&order=asc&category=1740,1741": {
-  "If-Modified-Since": "Sun, 29 Nov 2026 22:32:13 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 20:06:44 GMT"
  },
  "https://blazes.dk/wp-json/wc/store/v1/products?per_page=100&page=3&orderby=id&order=asc&category=1740,1741": {
   "If-Modified-Since": "Fri, 27 Nov 2026 14:33:32 GMT"
@@ -735,103 +735,112 @@
   "If-Modified-Since": "Wed, 18 Nov 2026 11:07:40 GMT"
  },
  "https://cappai.dk/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:4e74191e86a03bf1fe32e6d22ac811c64cbab2df0b7d04b5c81993591d713ee9\""
+  "If-None-Match": "W/\"sfr:computation:v2:f4171231b95999f30bd9af7a9d30cff14020a707ebb1058664831b8bb8692292\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:39064bd74a118ba3bf073c4f7a4746c5a5fcd7d98ab2b410c850bb2315d7db95\""
+  "If-None-Match": "W/\"sfr:computation:v2:a9aca73652baaa642e4d72178b512efca8370f2b516b0032839c9931367d7cf6\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:c246d94d4e350973997f09e4d8ba3f4436df28fc5aa23dde98c1df1780cfa97f\""
+  "If-None-Match": "W/\"sfr:computation:v2:a444f2a1100cb860ed8c8fd4e054b14e62ffb0be3e670b5b70d8f429ecfdf0c5\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:1db9e69829a3c02b9fa421dde954bef2545422848dbbef57d858c2063f07271d\""
+  "If-None-Match": "W/\"sfr:computation:v2:e9cd9412a56e1e989cd1d45291d46ecadca39f272d96fd4629417e9b578e62c5\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:aeb9b754208774bd8353e5b213d6f10f215d8e03bc51c1809641e8dbb637c52b\""
+  "If-None-Match": "W/\"sfr:computation:v2:2b7114180ac2063f95c88aaa78f77591ca5e7b148676b89e6e3f10ab5aefd26a\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:59622126d9fcc524d21420969a3972c4b38851c60f529cd32237db89896dacd8\""
+  "If-None-Match": "W/\"sfr:computation:v2:a88b9118cd32477ce98527571a15d25ed60a851e1c0803301fade8fdd04c5f40\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=6": {
-  "If-None-Match": "W/\"sfr:computation:v2:edf1ef6e42151809ef6b477e617f1d64ff22a44059feae944aa2c46fbc185a25\""
+  "If-None-Match": "W/\"sfr:computation:v2:f989ca21b5118a56125b6967a230fee9bda24602325e6a85ffd5992dc0ac6d85\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=7": {
-  "If-None-Match": "W/\"sfr:computation:v2:ce062d2f8d7d6b6604e8d21526536e930374ef4606357df9c95f4826e79ee51a\""
+  "If-None-Match": "W/\"sfr:computation:v2:84a79ced77829e9ff01c6d0e076d801eb3ece6e2739d90781da08d9f65ead56f\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=8": {
-  "If-None-Match": "W/\"sfr:computation:v2:b544dcb3d2eb319496590ceed89199a59d4f6d1cc272f60fd3792ad79fc2e671\""
+  "If-None-Match": "W/\"sfr:computation:v2:6293fbb65c13028d08218a999130473786e498b8e7411dac34b4360d483ac044\""
  },
  "https://cardifytcg.nl/products.json?limit=250&page=9": {
   "If-None-Match": "W/\"sfr:computation:v2:3db8cb8cf1bc69dc73228cf1bc7ac81d35423331ae9c6ac4bb347811d2b4c374\""
  },
  "https://cardsdirect.dk/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:caa636230009a8ad32ea45575fab94082940079f99d550a13ca4c4797b410a98\""
+  "If-None-Match": "W/\"sfr:computation:v2:c87330b31cf9e75fdc52b564b29adc05f12c86b6dcf7a4be83121ab323a033f4\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.BGN.EUR.SP00.A?lastNObservations=1&format=csvdata": {
   "If-Modified-Since": "Wed, 31 Dec 2025 14:56:55 GMT"
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.CHF.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-111f6492\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.CZK.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-62420328\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.DKK.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-76072cb2\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-163e71d8\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.HUF.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-4667c6bc\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.NOK.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-abfc4c85\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.PLN.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-49333de8\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.RON.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-3fa7080a\""
  },
  "https://data-api.ecb.europa.eu/service/data/EXR/D.SEK.EUR.SP00.A?lastNObservations=1&format=csvdata": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 14:57:11 GMT"
+  "If-Modified-Since": "Tue, 1 Dec 2026 14:57:08 GMT",
+  "If-None-Match": "\"myra-e4736b5d\""
  },
  "https://davidptcg.nl/wp-json/wc/store/v1/products?per_page=100&page=1&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 08:35:25 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 14:56:55 GMT"
  },
  "https://davidptcg.nl/wp-json/wc/store/v1/products?per_page=100&page=2&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 08:35:25 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 14:56:55 GMT"
  },
  "https://davidptcg.nl/wp-json/wc/store/v1/products?per_page=100&page=3&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 08:35:25 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 14:56:55 GMT"
  },
  "https://davidptcg.nl/wp-json/wc/store/v1/products?per_page=100&page=4&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 08:35:25 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 14:56:55 GMT"
  },
  "https://energy-vault.be/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:f320f88531db1cf0297cfbbf2e0d356358fb8e3c6421f173bbf67bc165664fe9\""
+  "If-None-Match": "W/\"sfr:computation:v2:391c33905e440f068ddc45b3d3c57f3009aab6cc5f212fa8d0b2fdddd26e44eb\""
  },
  "https://er-games.dk/wp-json/wc/store/v1/products?per_page=100&page=1&orderby=id&order=asc&category=190": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:10:41 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 21:14:22 GMT"
  },
  "https://er-games.dk/wp-json/wc/store/v1/products?per_page=100&page=2&orderby=id&order=asc&category=190": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:10:41 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 21:14:22 GMT"
  },
  "https://family-evolution.dk/collections/pokemon-kort/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:f0ee9c41b4dd470f8e377ed765142d6269a69ba7d53ee14ad9a53e1c4bb79fc0\""
+  "If-None-Match": "W/\"sfr:computation:v2:fd2374a34f623a9f0a71087a3b548e413422ff3826187cee8b0486fa8fb14d90\""
  },
  "https://feenturm.de/collections/pokemon-gesamtes-sortiment/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:7078bfeb032e130e5059727c51f586eaea19a734434cb89f1a6d98c7e4a67223\""
+  "If-None-Match": "W/\"sfr:computation:v2:a32690ee1a38aa061802d1a34fbf16d02061576fadfec0b7e4f8ca6347401261\""
  },
  "https://godofcards.com/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:021f32aea29d51e8048562733e4ce65db0b7d87facaf45e91c60efcf9c331aa7\""
+  "If-None-Match": "W/\"sfr:computation:v2:bd4a1754f07f835605cf21e14acb166fd26e8c5b6c8e575a92895df37b401767\""
  },
  "https://godofcards.com/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:13f764b26b27b4ac69004adaa8a48f8750f1fe49cd438fc6df1254b65168fb63\""
+  "If-None-Match": "W/\"sfr:computation:v2:65e4a341f6fcf5d2b89b3cb73df9c1aec85a92b0b9820ff92e7a1738833b506f\""
  },
  "https://godofcards.com/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:23f92082756c62fb7276f26da0d4cb47c9a4ff7a89c41fccb87081ddaf6e1209\""
+  "If-None-Match": "W/\"sfr:computation:v2:45ef3c9f0eabe80b5bf2c8f7a2fb6968615870ccefbdd5d284be470c20fee10b\""
  },
  "https://godofcards.com/products.json?limit=250&page=4": {
   "If-None-Match": "W/\"sfr:computation:v2:c204503354947155f1c97ee950ed4fcd343bfc137f3381b69990e6e76d6e4227\""
@@ -843,422 +852,422 @@
   "If-None-Match": "W/\"sfr:computation:v2:a3a1c8f06826d59e3d9ca47c0e64a532770cce34a1228877ff8113e8d4649822\""
  },
  "https://halmeshule.dk/collections/pokemon-produkter/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:d4c5b8181174a05a63a1ea41741aefdfb6895e5583f164a04cf1aa3107b41550\""
+  "If-None-Match": "W/\"sfr:computation:v2:ab936126bcd9958e099271facdb53d58ebd90023eaeb96de865da613b84ccb56\""
  },
  "https://halmeshule.dk/collections/preorder/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:1054fe7c6ead2b939d71faa497cfe268b4587aeec8b15820820a74ed446a597c\""
+  "If-None-Match": "W/\"sfr:computation:v2:219189e7c2b15db5e84e13fea45f7e453d322c1382ce768ce9193a7403264303\""
  },
  "https://hikarudistribution.com/collections/bundles/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:b810f389cc2fa400de04c28be8dd93775ece0fb1f32522aea826ad4089563d7f\""
+  "If-None-Match": "W/\"sfr:computation:v2:e1556c0bd600799ddf8ac2344828c92ad198d31ae2ee0a190dfe0b8ee011bf93\""
  },
  "https://hikarudistribution.com/collections/coffret-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:39ea16e7dc8ff45330040f374f0fa063507b9ae9988d04751d4f4732ee43b8c0\""
+  "If-None-Match": "W/\"sfr:computation:v2:9a571c8c09ec31365fc561e0c5306dd682121457d88ae83ee052b5411134425c\""
  },
  "https://hikarudistribution.com/collections/display-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:a87d949482c754b8ab8ceffb0a3b3e7855d4f87ef00f339dafbe1b78c3ffe217\""
+  "If-None-Match": "W/\"sfr:computation:v2:04052413aa0bb75c3793f62767178b94822e8e08671af8353121f06e9eb66203\""
  },
  "https://hikarudistribution.com/collections/etb-coffret-dresseur-delite/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:501ef16e23276cb711440d887827167d52326c7efe51b2d7a04b09915341d37c\""
+  "If-None-Match": "W/\"sfr:computation:v2:3de9b85fc36ff6c3b85504037803877e0398ab4f741eb34263053e7cc49543c4\""
  },
  "https://lichcards.nl/collections/alle-tcg-producten/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:4f16ee48b945ab4e6c5978d9c38f712e3649a1d29ac4e59df006b538eb1df387\""
+  "If-None-Match": "W/\"sfr:computation:v2:42478e7a2ab463362eaf53e228fc4b303bad89609bc287409b45ea7c1dcbfbd5\""
  },
  "https://lichcards.nl/collections/alle-tcg-producten/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:2b4bf2d60c2bed173e012b951854dac84cca3701013754278cf5e687de0b7d92\""
+  "If-None-Match": "W/\"sfr:computation:v2:87e5eeb15088884c6555c8727dcaef2256daa09a63d7b622fefe8f5be7f034fc\""
  },
  "https://matraws.dk/collections/alt-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:42c0db5222c9af4a1bf6352148697b3504e8cd4558de5881122a2f125ca0235c\""
+  "If-None-Match": "W/\"sfr:computation:v2:d0dabe9903920cf354e9e2da8ee57514d209bc09aac6d7918fc7eb21c482eed7\""
  },
  "https://matraws.dk/collections/alt-pokemon/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:df915c7d588119b23e70b73d8a57c4bc878a53d9b63945b62c6bafd58a809840\""
+  "If-None-Match": "W/\"sfr:computation:v2:4c3eba83de0ce48942d0f486ad9437297d4459d1008cfbf9b5e2c78811bdc092\""
  },
  "https://matraws.dk/collections/alt-pokemon/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:4ec0df70bd5a43fdb178b45e3bf1145dc1f4c4792ee6c25a59ae329c885cdef0\""
+  "If-None-Match": "W/\"sfr:computation:v2:d224c6cc7f4d3be0a6620ed2a1c797e6fcd9636982506763b72a0e0aa0adef94\""
  },
  "https://matraws.dk/collections/alt-pokemon/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:55d01c6696f528802f9d0d1e4e81bd658223fba308419ba5890a33575402233b\""
+  "If-None-Match": "W/\"sfr:computation:v2:3e0f4e8df40e334bedc29bf8b9f2c282df57089ba943cd3b79021b4b1873fbcd\""
  },
  "https://matraws.dk/collections/alt-pokemon/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:f52f9ca2d9762bd5b8cde1f3bfc67924dadde78ad24a82d85df51ba335d9fae5\""
+  "If-None-Match": "W/\"sfr:computation:v2:0d810a020af90706e8e2d81621f5c790eb954c841a2f5bf073a30b8ae4823de4\""
  },
  "https://matraws.dk/collections/alt-pokemon/products.json?limit=250&page=6": {
-  "If-None-Match": "W/\"sfr:computation:v2:b2bc28e2377542895a4e284923f08068c90daf19747b3814f16a5b55cda0328a\""
+  "If-None-Match": "W/\"sfr:computation:v2:8bf135c5b2ad5512c0287c3fd4a160c93c1243aa8741b415ec432f36adc9a422\""
  },
  "https://matraws.dk/collections/alt-pokemon/products.json?limit=250&page=7": {
-  "If-None-Match": "W/\"sfr:computation:v2:138298ea0c1d13c5a6af20c0022a33c538db4221a5ed3e7879d73352a45802c3\""
+  "If-None-Match": "W/\"sfr:computation:v2:bc714c8fa27278926b5e436ec2149528126cb456f371d9e58452625c2efed046\""
  },
  "https://matraws.dk/collections/pokemon-collection-boxes/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:31ea3f5d20d7e3b0234f097e7ddbea41744b5d2c83df16d88234421c2854ad48\""
+  "If-None-Match": "W/\"sfr:computation:v2:55f9c11062d98ee043915ab47a7242c89c74db91332c91457caf832216599c4f\""
  },
  "https://metamorphcenter.com/collections/pokemon-tcg/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:62f092c7e04be303bedc99f10a6516c7fdc1201dea819961e0b694c93ccf2608\""
+  "If-None-Match": "W/\"sfr:computation:v2:086ec40cd9419303f4742826616bf4b124fc342fbc8544efc9bcbcf03326567e\""
  },
  "https://metamorphcenter.com/collections/pokemon-tcg/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:28a994c6ef8fe2f5ede2164608693167eb7c8901ac8a6c8a9e3d9da68ae96dde\""
+  "If-None-Match": "W/\"sfr:computation:v2:366d6fecae15d0d0f57ccaca90e5e8b6fcd09568c98540b2b0b1740e4ca0d3b7\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:c43b59dea1a105d449deedda3b5b4fb2f29ee02a1999973717c6bad47d9374e4\""
+  "If-None-Match": "W/\"sfr:computation:v2:6dc0783f46dea6bbfebdf9be2994abddb324c3cb3d88feb7ffe1154b988e0758\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:67dc57e901426b553568b0034a33f5c5250480876b74aeaed789a0abed41b791\""
+  "If-None-Match": "W/\"sfr:computation:v2:192d47a1e748c51f2adf897b82cd4402acdb4e14085dde6fe6a9ada034ecb696\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:904100e0933a3cc7636e6b58b40c62eb8c693ef2354b85ec6c5cc29850c5729d\""
+  "If-None-Match": "W/\"sfr:computation:v2:aa4807ac74e9f190038eb4808c2b39f8444804b10a5f59bb1baae6ac2fc39a13\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:b9292ea62575bb9636269485afec1db233bdcd86f98a7e1273010a5f3c14d6e3\""
+  "If-None-Match": "W/\"sfr:computation:v2:e24742b420cd2bb695c6a083b3c925223f13b18af32a773a87f81b4cc533a5e0\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:ca4bbeb1de8288f1dbb38ec81ae32dcc2fdf26b3467c304855a9045816b3e239\""
+  "If-None-Match": "W/\"sfr:computation:v2:10ad67b78af64150e04e3c587c42bef5289707fbfcf83956ab3cb44758752e39\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=6": {
-  "If-None-Match": "W/\"sfr:computation:v2:efaa16d13e1cff8d131940bb0b4b4fda6047618a56ff31feaa8435c3465ee9f7\""
+  "If-None-Match": "W/\"sfr:computation:v2:fee0f7481d69df68301026a9079f577ff2b4d3c4b86b9d4361155e2b9d22dc9d\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=7": {
-  "If-None-Match": "W/\"sfr:computation:v2:2fa26b9b4f83c9c39830c0d61ec1007e3b26f13f3d7055f5a0028578d1e2cfcb\""
+  "If-None-Match": "W/\"sfr:computation:v2:a77d8385f7c719bfc80d8ea469a9c1860d4285c836b8d60804134fca8b7b938e\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=8": {
-  "If-None-Match": "W/\"sfr:computation:v2:7e0be90802ab0152d455e6e219c59447fbbf70e8633e497f78fce550872417e3\""
+  "If-None-Match": "W/\"sfr:computation:v2:485f2fd6054d0557a7540b8178f498a41f9b66719400528ac30a9f313f222386\""
  },
  "https://mtgwebshop.dk/products.json?limit=250&page=9": {
-  "If-None-Match": "W/\"sfr:computation:v2:de60e4749522146320a616b7b15bdf422cf0ecdf5d7f5ca81559795c3d0da9e5\""
+  "If-None-Match": "W/\"sfr:computation:v2:bc2b136f9ce9cc00905000014896004aa75a3c18bc579a7d8044477e91136213\""
  },
  "https://papand.dk/collections/alt-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:733c81e266521bde9cc86b5e74018095bcc841de0724bd50fb438876952ef122\""
+  "If-None-Match": "W/\"sfr:computation:v2:fb3063ffe5536f1ff8ab69a6fc406509238aeafdd2959bc3f7bd29286c6dc230\""
  },
  "https://papand.dk/collections/pokemon-elite-trainer-box/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:d8967350805ba002b0e6686b15577a54940d6c3cc903cb26a3532f3dd3ed8b25\""
+  "If-None-Match": "W/\"sfr:computation:v2:fab78d2b2be394ecc38db28d6260c4d9d6600ab1af43abf5e499f5db7d846d95\""
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=1&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=10&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=11&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=12&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=13&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=14&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=15&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=16&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=17&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=18&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=19&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=2&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=20&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=21&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=22&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=23&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=24&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=25&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=26&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=27&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=28&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=29&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=3&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=30&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=31&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=32&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=33&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=34&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=35&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:58:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=36&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=37&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=38&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=39&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=4&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=40&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=41&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=42&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=43&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=44&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=45&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:59:48 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=46&orderby=id&order=asc": {
   "If-Modified-Since": "Sun, 29 Nov 2026 14:14:19 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=5&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=6&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=7&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=8&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pocketmonster.dk/wp-json/wc/store/v1/products?per_page=100&page=9&orderby=id&order=asc": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 16:37:37 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:42:52 GMT"
  },
  "https://pokecards.dk/wp-json/wc/store/v1/products?per_page=100&page=1&orderby=id&order=asc&category=16": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 17:02:18 GMT"
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:45:40 GMT"
  },
  "https://pokefamily.nl/collections/pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:ff1429f20bbf76696b844f3830706017e9d75db417e4306524f63b6b00c15395\""
+  "If-None-Match": "W/\"sfr:computation:v2:653c1c04fbc35cac2c44bc63d303a11511eb1dc20a1a742a31ddbf4d97ec6cb4\""
  },
  "https://primeprotector.at/collections/pokemon-tcg/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:a5d6fe80335184c93443be78e5398d3c628bc18fe30b89d98a458a2e0ae3c325\""
+  "If-None-Match": "W/\"sfr:computation:v2:8914adb23231610f5fb1caf8d4c44a227b1a931f1d9a2eb83dde449a993569b7\""
  },
  "https://psydeck.com/collections/pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:c74a8b4c238da66b644a121b34221b074fd45d0f58176b36b42e07a60d231bd1\""
+  "If-None-Match": "W/\"sfr:computation:v2:f1d70985fcf760fbd91af37d6f1a34b2a3bfc9559db456b3808c6bad6edd9b72\""
  },
  "https://rogerz.dk/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:70cc49d31bcadd25904048f20d5b8724a620e988e1b0bf63252de2602e08800a\""
+  "If-None-Match": "W/\"sfr:computation:v2:9caaba78255a94662c1a52288536531807745dbb0dd1da03cf9d21160f209e2d\""
  },
  "https://rogerz.dk/products.json?limit=250&page=10": {
-  "If-None-Match": "W/\"sfr:computation:v2:bd72f282a5c3300be7511b390cfb41ed5ac49c6c56ea98ce5384d0ef40dbf583\""
+  "If-None-Match": "W/\"sfr:computation:v2:35800344d5fe9550aac65c0d4b8d77eb9a719a4fe487807cc36d6da2f6f6d120\""
  },
  "https://rogerz.dk/products.json?limit=250&page=11": {
-  "If-None-Match": "W/\"sfr:computation:v2:5de02c7e479b7d4bac1823aff79589af259dedbda5ecdd84cce5dfb3e811a749\""
+  "If-None-Match": "W/\"sfr:computation:v2:e286e163274c2578130a56ce6eb2bc031f1a46fb0c085c305051ebdd22d159f5\""
  },
  "https://rogerz.dk/products.json?limit=250&page=12": {
-  "If-None-Match": "W/\"sfr:computation:v2:4ce49ee6a4624be49fe2facdb5a84d7d37eb818061a77ae100aafde685652740\""
+  "If-None-Match": "W/\"sfr:computation:v2:7d05a7bd27273104df8723a0af84506a8891181dc3f20f662d7bcfb26debd690\""
  },
  "https://rogerz.dk/products.json?limit=250&page=13": {
-  "If-None-Match": "W/\"sfr:computation:v2:136e1f71fe70b0dd8a65a30e9203bdfe4d3e0abdc12d7d15ee2fdaedc49f49de\""
+  "If-None-Match": "W/\"sfr:computation:v2:5dc46a03bd6adfb17eb854601b6a980a6ac8289ed8459235df4652667724c76c\""
  },
  "https://rogerz.dk/products.json?limit=250&page=14": {
-  "If-None-Match": "W/\"sfr:computation:v2:03202bce09af5245f811ff1b8849caf7c474cf74c4b6c926711d6c3fe1f67cb2\""
+  "If-None-Match": "W/\"sfr:computation:v2:dc5ebacc63d74a51afe564a1bc8ce1b668944a408086b0b2702521807ca87a4f\""
  },
  "https://rogerz.dk/products.json?limit=250&page=15": {
-  "If-None-Match": "W/\"sfr:computation:v2:0c301317ee0e23712956dbc3d71b1725a135b45b553e3324c04149556dfd5bd1\""
+  "If-None-Match": "W/\"sfr:computation:v2:e542102b4f7f7c60e17441bb5b865c1c0ca65a82672f9fd0ff38b8b55ee85181\""
  },
  "https://rogerz.dk/products.json?limit=250&page=16": {
-  "If-None-Match": "W/\"sfr:computation:v2:3a2b5898f0dc3c677065d0b2ce2a2ac0cd2c289b9812892b60cc21b703bb0a1c\""
+  "If-None-Match": "W/\"sfr:computation:v2:7985c9a3c26ae0cc87e8841dd8c42e102ab68a037dd074c682e4b76c0c634c99\""
  },
  "https://rogerz.dk/products.json?limit=250&page=17": {
-  "If-None-Match": "W/\"sfr:computation:v2:1df143020541775748fc72f1f1e1dfa56a5086287a538469bcec31f7ccf0509c\""
+  "If-None-Match": "W/\"sfr:computation:v2:38406ab254bdd765cbc91530cf7379e15a4c43365ed630eca440f2374008ab83\""
  },
  "https://rogerz.dk/products.json?limit=250&page=18": {
-  "If-None-Match": "W/\"sfr:computation:v2:ca850178669633157ca0226a22474d2f625ff160562eda8a21ae033b7542481c\""
+  "If-None-Match": "W/\"sfr:computation:v2:6078d3c72c72dc807861ff536cab0413968caa8dd5840d35c5717863d28fe690\""
  },
  "https://rogerz.dk/products.json?limit=250&page=19": {
   "If-None-Match": "W/\"sfr:computation:v2:f7278838a1ac2bb86cfe361a45c73d5b46f99671b45d9d53cfd6c1d862571c15\""
  },
  "https://rogerz.dk/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:305565a9b14837404ee4c111a3a2842d1637f4350bfe154e5829dc23b3f311bc\""
+  "If-None-Match": "W/\"sfr:computation:v2:7ce7458cd088829d067a02a208a649703acb13da5d32ec0e258912840bb491e9\""
  },
  "https://rogerz.dk/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:0649678e393ce031298c4b66a389ccbeb21097b74015f65a94b086c6d5aaf3a2\""
+  "If-None-Match": "W/\"sfr:computation:v2:7920a0a594c8213bd42d4b75ddb262837174281a91bf5b70954893d18648e1d6\""
  },
  "https://rogerz.dk/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:acd2e4ec8d8710edb98d5a1025a791a4c1d9197280360eb559403fe58d712fa9\""
+  "If-None-Match": "W/\"sfr:computation:v2:45cae4dbaecfcfb9c91e892185d83af14eb49358b4819e9236756c7b8223a621\""
  },
  "https://rogerz.dk/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:f57bd3bf28f6877ac46a509471594d67af31181954ac044017e9d0d75e72e8cb\""
+  "If-None-Match": "W/\"sfr:computation:v2:c83ed6f8d34979b3b82e83cdfd5d27f2038131bec466f07b03c6acb32f6605bd\""
  },
  "https://rogerz.dk/products.json?limit=250&page=6": {
-  "If-None-Match": "W/\"sfr:computation:v2:37b65cade5f06bd860212974bf8387e2ba1161c9c61fc6c4090c15c95379caa5\""
+  "If-None-Match": "W/\"sfr:computation:v2:546b72a550346c6c2e278a716495379551a90f080346daeba63fee055223e7b2\""
  },
  "https://rogerz.dk/products.json?limit=250&page=7": {
-  "If-None-Match": "W/\"sfr:computation:v2:612c176ed5f8c63610c42120c78bcb6f59f7b23ac196015c9776d457888651fd\""
+  "If-None-Match": "W/\"sfr:computation:v2:1debe9eba50cde804380b8cdb953e61435f848c2fb924fc1665bcb5d2fc3d5df\""
  },
  "https://rogerz.dk/products.json?limit=250&page=8": {
-  "If-None-Match": "W/\"sfr:computation:v2:7758cc54fb89ffeabf6c388dc86b9c9864cddf10c0f041bcdfbf9242d098c276\""
+  "If-None-Match": "W/\"sfr:computation:v2:323b9ccf97724cb8aa8baa46ee29622a67f47eb08ee2341e2dbce60e557b52c5\""
  },
  "https://rogerz.dk/products.json?limit=250&page=9": {
-  "If-None-Match": "W/\"sfr:computation:v2:da3465f0b02c1e06b02835f43999ea12620de3f0127ea557cb4680a2d1f9e65f\""
+  "If-None-Match": "W/\"sfr:computation:v2:67e5a9c8b1b3992bbdd720dcc535ea4e508e88aa5943d477ae96790092ae5ed0\""
  },
  "https://s-games.at/collections/pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:a82098aaf74e3bb7eb73d54b6474811b0ec10b5809d4f90c42835475f6c6058d\""
+  "If-None-Match": "W/\"sfr:computation:v2:920c5c245e751c7989dff938de1b5316195187471440a57dd92fac1df7eedb2c\""
  },
  "https://sealedcardzz.com/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:66816979c636197a261de739fc734533c603c22fd89fda641873acc1d307ca50\""
+  "If-None-Match": "W/\"sfr:computation:v2:f4d8b00d2c7726d2b36c6317e2c1e6113ec9ec4f43f60e1b03dd10bad058a443\""
  },
  "https://snydepels.dk/collections/tcg-ccg-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:4a8dd01b8b27ba26f56a70e795ed51705b4036c9a45ffa4cbc3f1e9d5a8e71af\""
+  "If-None-Match": "W/\"sfr:computation:v2:f75fe3495b22fe6e1a2baa0078cb87d4eada65d9f91564ce5efca33299551d2f\""
  },
  "https://spelparken.se/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:d8539dc8be92a54b37c7ab8177448b9fe8a4a1aaf3c1ade0d5c2e1723e562645\""
+  "If-None-Match": "W/\"sfr:computation:v2:de90161a894ae50c987d1dd96153e591690a208482233214efc64c2817993304\""
  },
  "https://spelparken.se/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:f3f73e386994d9c491b803475bf18f534a9d80d595d4de7144a651b52c280721\""
+  "If-None-Match": "W/\"sfr:computation:v2:e4d59075515cbc93c8cad64c2a722a18e2fd6fcc61d1d0bc3341dbfb1493afe2\""
  },
  "https://spilforsyningen.dk/collections/pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:4a53f9bd4035c200c2a4d639ff6bc9f0b42a70f8fabf5b2d4ab1a6f91c72d1d2\""
+  "If-None-Match": "W/\"sfr:computation:v2:6630d0011dec9cbb488c8b4a8f11590e189e978465ffe8e1bef865d9ab5bfbc6\""
  },
  "https://spilforsyningen.dk/collections/pokemon/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:20d634895cf730167f95d4d8bf5fb317f06186ed16227ba4b02503b200d2c1cd\""
+  "If-None-Match": "W/\"sfr:computation:v2:e4e59457535f168368597bfee700fe0abb22b581cc1422b01d8041e55ea12b37\""
  },
  "https://starzcollectibles.de/collections/pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:b24f428a412ee09fae055a8b0ced28bc9933cceeeb0ba2637205ac18b2abb552\""
+  "If-None-Match": "W/\"sfr:computation:v2:93c8e0d2e91dce32e4e1197eac0d96def4d714f3b0504aab6eabe565c1cdedfd\""
  },
  "https://starzcollectibles.de/collections/pokemon/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:1a84fdf7b8e1d73eb352b6a30730cf0712b0e04767d568e63c0573483c0ccd74\""
+  "If-None-Match": "W/\"sfr:computation:v2:7f3575a8ea69931191066a415a1259410cd6e27644c0485f9597f7d48e039444\""
  },
  "https://symbizon.dk/collections/pokemon-kort/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:8170e92d5c8677d10367014e6ac8dda23f1a0e588641737f056cacdd2eb56e13\""
+  "If-None-Match": "W/\"sfr:computation:v2:147c1c0a184d7627f9b326c45cd32904fad1e661d5c47c87e43f6aae140bce74\""
  },
  "https://tcgviert.com/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:6a90c758da2ce91bf6641186cc3f41187eedc619c6835defba798138e5f4d61a\""
+  "If-None-Match": "W/\"sfr:computation:v2:458c70d5c7501923c90f696689a8a8b90e37b80ce2850d6ea32b5718e70ccef9\""
  },
  "https://tcgviert.com/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:e7499f61a531fdcad59fbf5725c3442e683cd282c541c3a032a2dfd7ce728ce8\""
+  "If-None-Match": "W/\"sfr:computation:v2:e0c53d23bf1b532cad842eb002eff61785cdd95c2bb99ff839920aa3b827377f\""
  },
  "https://tcgviert.com/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:56253bd93ee8e3cd07e6073d9a6860fa108333aa5b89f2d719c809f082e6cb91\""
+  "If-None-Match": "W/\"sfr:computation:v2:214705808e0e5d4ae06366171cf0fd2eb10298519c067c6749bbb1109bbe4eb7\""
  },
  "https://tcgviert.com/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:cd48a5560c06d43bacd45469c4529d8aba777cc570c9e460fd3a38219175c09d\""
+  "If-None-Match": "W/\"sfr:computation:v2:8ea075891816ff0755fa8d2a6c0bfc40ad9a1213fcda53167b9b29c820bd2885\""
  },
  "https://tcgviert.com/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:c0caae4ebb22e5d607708ff33b0c927f558af8a99777c66b26f34b7b2e474923\""
+  "If-None-Match": "W/\"sfr:computation:v2:a6bd8a737e9d196121cac2a511ad7b04a18bf361032479e5593319717ad5e5cc\""
  },
  "https://toysnloot.dk/wp-json/wc/store/v1/products?per_page=100&page=1&orderby=id&order=asc&category=646": {
   "If-Modified-Since": "Fri, 23 Oct 2026 09:52:32 GMT"
  },
  "https://versusgamecenter.pt/collections/pokemon-tcg-1/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:e922326b60eddd9661337c3a15bd37f619eba4b34a2ce13edfbb9950d26ad9cf\""
+  "If-None-Match": "W/\"sfr:computation:v2:7b625ad8c7252c97805795f53fb004b7dba6ec8f2c492b0eefde828db52124fb\""
  },
  "https://www.airsoftgeek.dk/collections/pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:0ce4e571d2ec565201e93bea0b3e2865a9ae01e07faeb391a20f95e12d335ff6\""
+  "If-None-Match": "W/\"sfr:computation:v2:8ef740da57ac58e3e83bfcb50e4b4a3ca441f5eaf6d6b5b60591bf0ee0bb9c29\""
  },
  "https://www.andcards.dk/wp-json/wc/store/v1/products?per_page=100&page=1&orderby=id&order=asc&category=640,652,661,677": {
-  "If-Modified-Since": "Mon, 30 Nov 2026 17:01:32 GMT",
-  "If-None-Match": "\"452043-1796058245;gz\""
+  "If-Modified-Since": "Tue, 01 Dec 2026 23:24:37 GMT",
+  "If-None-Match": "\"511705-1796169243;gz\""
  },
  "https://www.bescards.com/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:c8afc32c409c38e8e37e715ec77866b1deea0cdd6ee1c3dc2fcf1049cf0d8409\""
+  "If-None-Match": "W/\"sfr:computation:v2:6ebb0a797c94306532c87c33153caa1dd1884e9b8c436682d273017c9650980f\""
  },
  "https://www.bescards.com/products.json?limit=250&page=10": {
-  "If-None-Match": "W/\"sfr:computation:v2:6837d7f5a3fc16179743c9ccd4b67169d8354ab6fa717ec6e15f4ba2d45a3118\""
+  "If-None-Match": "W/\"sfr:computation:v2:a86aee0484a07976f62e88c8d9c9d9eed1652ee709a6904d374a85a4f0b9bcfd\""
  },
  "https://www.bescards.com/products.json?limit=250&page=11": {
-  "If-None-Match": "W/\"sfr:computation:v2:e8804c855a17dd8ce94c33cf6ab09a8df538a8b57c0f9fbb73ccb32a9f134b28\""
+  "If-None-Match": "W/\"sfr:computation:v2:f7692d7e72afea5b5cf1c4727e56c5af89ab184923eb2056eaa711b2a78868b1\""
  },
  "https://www.bescards.com/products.json?limit=250&page=12": {
-  "If-None-Match": "W/\"sfr:computation:v2:da5b8c4b69273c884cd0b243b8e320fca2600b94005e103da1ae8d0c12dde966\""
+  "If-None-Match": "W/\"sfr:computation:v2:d79a59d517d9e059fc43857e6c84c50e0807ef006ac87fa0439a94cf9b19afb1\""
  },
  "https://www.bescards.com/products.json?limit=250&page=13": {
-  "If-None-Match": "W/\"sfr:computation:v2:208926f09b616b75380f05633fc3104335326ab791c28f439d21e26c6371c79e\""
+  "If-None-Match": "W/\"sfr:computation:v2:fedd51e28b0682f57554d3aaa5706c2e04fce68d85cab255ea29841688f97bbf\""
  },
  "https://www.bescards.com/products.json?limit=250&page=14": {
-  "If-None-Match": "W/\"sfr:computation:v2:17bb321bafe7934468aa8cece2ee43f8b720899b730ee6b65ce82427782601f5\""
+  "If-None-Match": "W/\"sfr:computation:v2:996d5a9ce423b88e85b5a199581cd61ce6dbc7d6adf58b679392fecd48da8597\""
  },
  "https://www.bescards.com/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:36651c3e7d2acbe64b63757b73ab35e601501150015f3b1904aac9cfb5358a43\""
+  "If-None-Match": "W/\"sfr:computation:v2:d1f904ac0c44d97c4f44e8e02523358d29dbadb8e213f1450c69fe337ce48c5e\""
  },
  "https://www.bescards.com/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:543380781ae26bb4a84942c41d86558ce4975b720b2cee68f776dfb78daa1d4c\""
+  "If-None-Match": "W/\"sfr:computation:v2:3845847bf3d70ab35e7a901967f8b43afb01e31bddefd90a3ff3071791c1b485\""
  },
  "https://www.bescards.com/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:fa8f96e9e1ba3d28bed73f142dad460f9c6e8b49e3e6d2bf5d31bdd1993f7aec\""
+  "If-None-Match": "W/\"sfr:computation:v2:283eb6a0ebb16dde8f994ae16601fa5ba7e2825b234de212e7ffb4d7d52a924e\""
  },
  "https://www.bescards.com/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:16adf42a34020a3e17f7cc5ff015d597f9abc2bfde74e1f444e55825cb26b61f\""
+  "If-None-Match": "W/\"sfr:computation:v2:bdfeaaa53d31248e716f5c855c4891bbbea3c376b4c9095dbe85f5799e224c8b\""
  },
  "https://www.bescards.com/products.json?limit=250&page=6": {
-  "If-None-Match": "W/\"sfr:computation:v2:724037acc2761bef5cc4566c373ea8aeaa44549df1c368ace415e6b0ca901b9c\""
+  "If-None-Match": "W/\"sfr:computation:v2:a5a14d1dda53ef257f3e6c2cfc8bc7689b750167ff8b979da489666058bfbccf\""
  },
  "https://www.bescards.com/products.json?limit=250&page=7": {
-  "If-None-Match": "W/\"sfr:computation:v2:c7c687fe3631adf77ca7037a524b137846eae8e049d38273a80980c6346617dd\""
+  "If-None-Match": "W/\"sfr:computation:v2:12c7e4d5a178a251c6de5782d05ac188e1b8df9f3d900a49cf2225abca7d2df0\""
  },
  "https://www.bescards.com/products.json?limit=250&page=8": {
-  "If-None-Match": "W/\"sfr:computation:v2:fb8cbb5542917270384e131fcb6574df735fa0c7754af4a4b6855df89ba646cc\""
+  "If-None-Match": "W/\"sfr:computation:v2:d5f1aabb7a1f61b3f4ead724ba8f03ff6833097c4574ae2ad5ab71ccf08b06a0\""
  },
  "https://www.bescards.com/products.json?limit=250&page=9": {
-  "If-None-Match": "W/\"sfr:computation:v2:01a0a8ced44f27694e0300134c3f5385f970656bd2dbb4dbd8b1397140ef3645\""
+  "If-None-Match": "W/\"sfr:computation:v2:e372d281fd45cbb0358e4d182db7ebac98742d8943c7d54a2645564e9bbb49c8\""
  },
  "https://www.cardnation.nl/collections/pokemon-kaarten/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:32bbb4d9d4cd01e6a2729d67bdafc2f934b135a55f5302ccb2083bf5d62de8e2\""
+  "If-None-Match": "W/\"sfr:computation:v2:9974b370bb0825d6053531be53750c9ad060da538d6c05b172e3c2b0293f7006\""
  },
  "https://www.fun-shop.dk/collections/bundles-og-saet/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:3ce33b1a7a53bc8c0228028cb6d6a048c979cdadc9cc3ffd205642aec768751a\""
+  "If-None-Match": "W/\"sfr:computation:v2:fcb332ec5ec79899121d5825d56b26b858847369a789feb7369cbeb74927bcc7\""
  },
  "https://www.fun-shop.dk/collections/pokemon-bokse-og-tins/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:39c8c14d96f2af1cbabbbf2ec2825eec12c8336e8f43013d7a2bf1344abf610b\""
+  "If-None-Match": "W/\"sfr:computation:v2:d4baafdf8ea78a0cd939b010a8e459369ce3291f0cd502875ec59098e18e9766\""
  },
  "https://www.gs-gameon.com/collections/sigillati-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:936f92711edc3ae43e5ce410cf045313dc9b291d8ead76af08e3daa2c3f3d457\""
+  "If-None-Match": "W/\"sfr:computation:v2:8b30a456a526510e2300cdd1a341f67144d4dc415596dcc59e55aefab9ae1163\""
  },
  "https://www.merchfox.at/collections/pokemon-sammelkartenspiel/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:93c9d27c9abf9a1d3f39106b2e9bc996d3f77f1eba9c171d359ff08e67b8a58c\""
+  "If-None-Match": "W/\"sfr:computation:v2:fcdef33881df8ddd052036adc686e2acdf8404282c4c68fc8385653c3ce991e2\""
  },
  "https://www.merchfox.at/collections/pokemon-sammelkartenspiel/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:d35e55a53ad883a2171a7808f01b5edd6c97587a8e4134f2c08b2636de3cc33c\""
+  "If-None-Match": "W/\"sfr:computation:v2:5d513ea4c81caf931f7524beca6549d1f231dc972381b9f4b065e550c7677edb\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:79cb3c99346d50d07b863bf4a6f91c727a45b9349ddfda8e0393013d6fe4a42a\""
+  "If-None-Match": "W/\"sfr:computation:v2:4493387cad1bf9d7da3c1097d8960d9d30763023073fd53261ac39b2a4355618\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=10": {
-  "If-None-Match": "W/\"sfr:computation:v2:d040d91265ce715fcbe7f13e2807c449c544b834879e5051168ac5938d97c9f7\""
+  "If-None-Match": "W/\"sfr:computation:v2:ac5891de53a1cf6bb45e1fcbed170d49b62776161629375c0d826e60b97ff65a\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=11": {
   "If-None-Match": "W/\"sfr:computation:v2:6f0539ded34e9562b4ccba3e0ecbd88b10102cbbec07d5e4b5b78daec4eba21c\""
@@ -1267,52 +1276,52 @@
   "If-None-Match": "W/\"page_cache:57547194564:ProductListController:03111f9ae3522067b870e10642a2e1d9\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:3e3950c73efa81af60f02cc4982164c184eb6016d09a9b52cb617fb538401d29\""
+  "If-None-Match": "W/\"sfr:computation:v2:c1db8d37d8f7c75069280823a1d89e461eb115f9ed6e84a9e6ab48c7be025fe4\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:645eb0550f3d95dd54358e75abdfe765902edf2b554bc81a91d9b0b6a9a37926\""
+  "If-None-Match": "W/\"sfr:computation:v2:ce0bd48c33ad836919b36af4136eeb2e9fa73713de2dac31cef8693875a90672\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:4977c8393ad22c95d3e20436075626b7f54edbb2fa9689f3f40779b6ea9d6532\""
+  "If-None-Match": "W/\"sfr:computation:v2:6c0d01b5f6c488f2c68f95973a1bbca4888659d861c8d1c3e4c440ca12bfa65b\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:221531e6111763ba976ed6ff694f42b062d342ca7adc6c9690fd226728fa9a3c\""
+  "If-None-Match": "W/\"sfr:computation:v2:9de2fb04c3f8ce47f259eba5be9e18cb420213359aad3e6337a2ad859d3771da\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=6": {
-  "If-None-Match": "W/\"sfr:computation:v2:8d85e07db98367d481cf58e2f111f3e1a37702cb20207f1560cd6aa28dae96b3\""
+  "If-None-Match": "W/\"sfr:computation:v2:dc134d31e9a8eb26f82de1cd027801ae32e0d35c45a7a57ca420a63c330c07f5\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=7": {
-  "If-None-Match": "W/\"sfr:computation:v2:ffd9edaa92b970b73e212e7f8d13e5bece97558bec2448aa4444aff75d1f3e76\""
+  "If-None-Match": "W/\"sfr:computation:v2:d1f582692420e720f7bda3480c84042559692a53cd5f3bd5a70f6069a0a53a3b\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=8": {
-  "If-None-Match": "W/\"sfr:computation:v2:ddd49bc7ae0af3dc53838e4b4bc706be4e725089718a094e157319a8288b42b1\""
+  "If-None-Match": "W/\"sfr:computation:v2:5e474f8d9f4a41f19a88800c4678f54928d68862b1917a6bf43f32a27875403f\""
  },
  "https://www.musenogslottet.dk/products.json?limit=250&page=9": {
-  "If-None-Match": "W/\"sfr:computation:v2:4d21248a887d31c35df02e130250ba818f81573e297841fec63a4eba151a2536\""
+  "If-None-Match": "W/\"sfr:computation:v2:b28d2c394af76d7d07991305b2b269149f8fbb31b5c214b4bccf9047ed713f17\""
  },
  "https://www.poke-shop.dk/collections/booster-box/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:5edf1934c562d65c3a922b943ceca318d72f7d431a7c02bd782d06ac9ebac96a\""
+  "If-None-Match": "W/\"sfr:computation:v2:7f7607a82ce3fdeebaf10ac8b73d70be2058ab0c604e73ba1abfcf43754d6946\""
  },
  "https://www.poke-shop.dk/collections/etb/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:df4ee3f955271273a70a2f0b3f1e48e8e23675c84b1a6d3a989c7c297218ab8d\""
+  "If-None-Match": "W/\"sfr:computation:v2:ccf8e5fadc592f19fd113c0f4b01ed59c4e78728b9b5a725b6a7f2d92be1e2be\""
  },
  "https://www.poke-shop.dk/collections/pakker-og-bokse/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:a1b68cc89b167395dd2b5a6530ebcb456eae584b26bd53ce2d2baa61e8bcd12b\""
+  "If-None-Match": "W/\"sfr:computation:v2:70671953c84ef99e26708f0cc95c1ba5152c054d0a62301c181e58f7f60aa560\""
  },
  "https://www.pokemillon.com/collections/pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:e8d7b96cc12c66bbc967783027e29ff6d30558989d2323b4864c04b5ba5d0651\""
+  "If-None-Match": "W/\"sfr:computation:v2:68d3b36861d94f2ff90f86eb7399d682f0abc7d4bf3bfb7702f2a47e1c9ec4d7\""
  },
  "https://www.pokemillon.com/collections/pokemon/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:4bae26898dc0b17da1467285d7dad93a9ed1838e702880d510dc1f88880a5727\""
+  "If-None-Match": "W/\"sfr:computation:v2:fcd0d60462a9a60c77879179385ad8e0131dfc752137865c96fa99e328988b84\""
  },
  "https://www.pokemillon.com/collections/pokemon/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:c19d0aae445797ff569fd9d0dd459d888741a5c19b0aa02b7b61a5a987ac233a\""
+  "If-None-Match": "W/\"sfr:computation:v2:cc4b6c74f3164900f8e4ffe4efd5b0ad1842c9ffb43ef31615b61cf9ad5a24d0\""
  },
  "https://www.pokemillon.com/collections/pokemon/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:78e534f7c15364f25b6702e8d1bb8b614a008bd278f5d3ee0ce5121199e0aef4\""
+  "If-None-Match": "W/\"sfr:computation:v2:92f805135d6e6e39c49b0271f4c0a80779d603efa848d1fe7f7abd9b143eafd4\""
  },
  "https://www.pokemillon.com/collections/pokemon/products.json?limit=250&page=5": {
-  "If-None-Match": "W/\"sfr:computation:v2:e3f57b3ccb6239e3dc146a864cfd81ffb4ccadf285303096bd0596c885205093\""
+  "If-None-Match": "W/\"sfr:computation:v2:d0b61ef06d5b312831adae7dfab6bf5c0578be09c561274b4839f96c10d77880\""
  },
  "https://www.pokemillon.com/products.json?limit=250&page=1": {
   "If-None-Match": "W/\"page_cache:60880453878:ProductListController:d9918113d08f913a1ed248cd2e647b37\""
@@ -1345,16 +1354,16 @@
   "If-None-Match": "W/\"page_cache:60880453878:ProductListController:b769d6b26525ab0907d0c2f94aad9d5e\""
  },
  "https://www.poketalk.se/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:bec376dfb54e114b530f6457cc3101a2eb9ad82e906bb1da1a90df84af731171\""
+  "If-None-Match": "W/\"sfr:computation:v2:cba8153dfbfff03868b30ce6146cf318d887de74cc19f99d245149a6a642ea6e\""
  },
  "https://www.poketalk.se/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:5014619bb974c20ed557ced413a3bf46110e50ccf886397a7029ac8d568a3f48\""
+  "If-None-Match": "W/\"sfr:computation:v2:4a1e0e01fd6c07f70ae62fcdfbc346ee3d7628ca8f166edf377b4469f8e011ee\""
  },
  "https://www.poketalk.se/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:17e4bffbc0623d3e27e8620b6fc9f5f2faf3b6249080d9ea58770e2afa03f006\""
+  "If-None-Match": "W/\"sfr:computation:v2:9940997caf96289ec60effa96ddc61028f7ba5e5446c08536128ebb9a7f130ec\""
  },
  "https://www.poketalk.se/products.json?limit=250&page=4": {
-  "If-None-Match": "W/\"sfr:computation:v2:5ee2e1b93a60b2ed8ac08934e3e08a0ffe028ffd957a6d444bd14ffcd916afbc\""
+  "If-None-Match": "W/\"sfr:computation:v2:5401b9329e9adf980bad80b8d9f82950a39a1542e2b30ac53d89350a1f15a249\""
  },
  "https://www.poketalk.se/products.json?limit=250&page=5": {
   "If-None-Match": "W/\"page_cache:86278603094:ProductListController:87d26c4caeb7c4690d3595d85d889a61\""
@@ -1363,19 +1372,19 @@
   "If-None-Match": "W/\"page_cache:86278603094:ProductListController:9f122b4db61367300cd81af84bf39693\""
  },
  "https://www.samlarhobby.se/collections/booster-boxar-displayer/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:db0d55cf3ae1a1c78def5819cd6cc33354a7fbaedf7834d22ae7c9763a31c2a1\""
+  "If-None-Match": "W/\"sfr:computation:v2:3d6ac4fbad945072e5fb4580def1191503e799e71c2abc44a3865591a2e6e2b6\""
  },
  "https://www.samlarhobby.se/collections/booster-boxar/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:fd7ad079660ba73ebc35d879eed03f04aa649c8ff89df0cb15804f4a320f281b\""
+  "If-None-Match": "W/\"sfr:computation:v2:2e33f795c4a0d56516518daf8088515415eef65672485aa128a9c797374fe7ac\""
  },
  "https://www.samlarhobby.se/collections/elite-trainer-boxar/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:5013d132be217305a4c49412e4c5f0e2b8beff2760e6f55e53fb2fc983d647aa\""
+  "If-None-Match": "W/\"sfr:computation:v2:2c3e5d05b77a437d49a5bbe30d68b50242606ca393d232355e199482b9e66e87\""
  },
  "https://www.tcgreus.nl/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:488001852be67d8d25b840300ee14f725806361828233c9f1ed216957c1ca0f1\""
+  "If-None-Match": "W/\"sfr:computation:v2:5cdd02f0022febf8c6bd2fc552e73bf53ca3a75c4061fc50281e90e2fbe44a97\""
  },
  "https://www.tcgreus.nl/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:09a4117dfce01a8a1a86f5660b792add505dfad444258a4ab0a4290978cd72d8\""
+  "If-None-Match": "W/\"sfr:computation:v2:b67f5668f91f2bb87eb7c82e7852c418568224c05fe72e61629fef30ed24d731\""
  },
  "https://www.tcgreus.nl/products.json?limit=250&page=3": {
   "If-None-Match": "W/\"sfr:computation:v2:88fbe4c60562ef3c89292733cf93409bac7981dd50b5751c9357197161bfb9c9\""
@@ -1384,30 +1393,30 @@
   "If-None-Match": "W/\"sfr:computation:v2:cea823caf105f078facbc917af7c299554b405ea83d2c4bacee8865ee8f6c1bb\""
  },
  "https://www.tcgshoppen.dk/collections/hele-vores-udvalg-af-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:47b9473f7f00b1fd8597169e1c490c3aa860aba5eb18eebfd0dbf19cbc022901\""
+  "If-None-Match": "W/\"sfr:computation:v2:973246f2041b81e5b06733b9bd13d6d651456f28797d69177e0ef3b8bd6157f3\""
  },
  "https://www.tcgshoppers.nl/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:12b02e150ff5f5a113e78a2fe7aff9fc5262cb05231042c04e4439dc9bc833c0\""
+  "If-None-Match": "W/\"sfr:computation:v2:f98f834a8ce415cf3ed31740bf99eba6743a3b00a312a38e3086da8774452333\""
  },
  "https://www.thetcgplug.nl/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:11d13d0c41885887a3340d45f099c3e1049c2c6fa0bf3daedd0a226a12a3a0d6\""
+  "If-None-Match": "W/\"sfr:computation:v2:5b41d1e70dfeabd49fd522e2da9faace5b95c6d827160648d49fcbe83dbb8091\""
  },
  "https://www.tigercards.es/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:982e0fc9ef41463f17e2819167d6783a37be34a5ce31dc6c357efcdac69bf152\""
+  "If-None-Match": "W/\"sfr:computation:v2:3d2a7349c7307457dcf91e642fa5efab74992e5113b7ea46609ac813701dfb43\""
  },
  "https://www.tigercards.es/products.json?limit=250&page=2": {
   "If-None-Match": "W/\"page_cache:77753778361:ProductListController:9c4e3a44f28ed247401d1bce164904f6\""
  },
  "https://www.vaulted.dk/collections/alt-i-pokemon/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:da251318f5b7cbb0b40bb4387e996b2e80a96b9ad718731de583ea67ee336428\""
+  "If-None-Match": "W/\"sfr:computation:v2:1067113ec0b4c3a9bb25f0383ba114ba30be28fa83503fac818f249de5f17c5d\""
  },
  "https://yonko-tcg.de/products.json?limit=250&page=1": {
-  "If-None-Match": "W/\"sfr:computation:v2:5a0dd21d5b0c0f969bd9ec87d0c1fb6a38ea51625ec8f1f69babd9d563250979\""
+  "If-None-Match": "W/\"sfr:computation:v2:512701637ab1a663b4a67f4fac278ebe9e7fe5f1d7bd7a418faeee068ea860d4\""
  },
  "https://yonko-tcg.de/products.json?limit=250&page=2": {
-  "If-None-Match": "W/\"sfr:computation:v2:b36fb753e1167f26fdb9a15aa4aa265309d90a8399f4c12928559699fd8828ec\""
+  "If-None-Match": "W/\"sfr:computation:v2:230cf97500aa1d8b1166562fca10e4d0d1eafbb95862ee00ae3f2a6167798117\""
  },
  "https://yonko-tcg.de/products.json?limit=250&page=3": {
-  "If-None-Match": "W/\"sfr:computation:v2:d156036efc084dc8da3a10d4250a8f0c35abe4e24ec5370f8efdafd554c77b12\""
+  "If-None-Match": "W/\"sfr:computation:v2:179df29a4f111a7704138394ff9345c8d53d1b476d34a7a4488010346f202fd6\""
  }
 }
