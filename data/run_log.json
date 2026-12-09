@@ -1,40 +1,40 @@
 {
- "generated_at": "2026-12-08",
+ "generated_at": "2026-12-09",
  "shops": [
   {
    "shop": "matraws",
    "name": "Matraws",
    "status": "ok",
    "count": 2345,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "musenogslottet",
    "name": "Musen og Slottet",
    "status": "ok",
-   "count": 2305,
-   "captured_at": "2026-12-08"
+   "count": 2289,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "pocketmonster",
    "name": "Pocket Monster",
    "status": "ok",
-   "count": 4406,
-   "captured_at": "2026-12-08"
+   "count": 4384,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "godofcards",
    "name": "God of Cards",
    "status": "ok",
    "count": 1425,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "tcgviert",
    "name": "TCGViert",
    "status": "ok",
-   "count": 1030,
-   "captured_at": "2026-12-08"
+   "count": 1029,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "bulkparadise",
@@ -49,329 +49,329 @@
    "name": "TCGshoppers",
    "status": "ok",
    "count": 276,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "tcgreus",
    "name": "TcgReus",
    "status": "ok",
    "count": 535,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "thetcgplug",
    "name": "The TCG Plug",
    "status": "ok",
    "count": 222,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "poketalk",
    "name": "PokeTalk",
    "status": "ok",
-   "count": 967,
-   "captured_at": "2026-12-08"
+   "count": 957,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "energyvault",
    "name": "Energy Vault",
    "status": "ok",
    "count": 112,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "mtgwebshop",
    "name": "MtgwebshopDK",
    "status": "ok",
    "count": 2007,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "rogerz",
    "name": "Rogerz",
    "status": "ok",
-   "count": 8491,
-   "captured_at": "2026-12-08"
+   "count": 8476,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "sealedcardzz",
    "name": "SealedCardzz",
    "status": "ok",
-   "count": 148,
-   "captured_at": "2026-12-08"
+   "count": 147,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "yonko",
    "name": "Yonko TCG",
    "status": "ok",
    "count": 1056,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "cardify",
    "name": "Cardify",
    "status": "ok",
    "count": 2250,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "lichcards",
    "name": "Lichcards",
    "status": "ok",
-   "count": 470,
-   "captured_at": "2026-12-08"
+   "count": 466,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "bescards",
    "name": "Bescards",
    "status": "ok",
-   "count": 3442,
-   "captured_at": "2026-12-08"
+   "count": 3444,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "davidptcg",
    "name": "DavidPTCG",
    "status": "ok",
-   "count": 344,
-   "captured_at": "2026-12-08"
+   "count": 345,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "spelparken",
    "name": "Spelparken",
    "status": "ok",
-   "count": 281,
-   "captured_at": "2026-12-08"
+   "count": 282,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "tigercards",
    "name": "Tiger Cards",
    "status": "ok",
    "count": 212,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "pokemillon",
    "name": "Pokemillon",
    "status": "ok",
-   "count": 1913,
-   "captured_at": "2026-12-08"
+   "count": 1917,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "baruzcard",
    "name": "BaruZcard",
    "status": "ok",
    "count": 2394,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "symbizon",
    "name": "Symbizon",
    "status": "ok",
    "count": 153,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "vaulted",
    "name": "Vaulted",
    "status": "ok",
    "count": 110,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "familyevolution",
    "name": "Family-Evolution",
    "status": "ok",
    "count": 227,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "andcards",
    "name": "&Cards",
    "status": "ok",
    "count": 42,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "aquitaz",
    "name": "Aquitaz",
    "status": "ok",
    "count": 85,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "samlarhobby",
    "name": "Samlarhobby",
    "status": "ok",
    "count": 90,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "sgames",
    "name": "S-Games",
    "status": "ok",
    "count": 43,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "primeprotector",
    "name": "Prime Protector",
    "status": "ok",
    "count": 242,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "merchfox",
    "name": "Merchfox",
    "status": "ok",
    "count": 543,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "feenturm",
    "name": "Feenturm",
    "status": "ok",
    "count": 192,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "starz",
    "name": "Starz Collectibles",
    "status": "ok",
    "count": 277,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "pokefamily",
    "name": "PokeFamily",
    "status": "ok",
-   "count": 225,
-   "captured_at": "2026-12-08"
+   "count": 234,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "cardnation",
    "name": "CardNation",
    "status": "ok",
    "count": 159,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "hikaru",
    "name": "Hikaru Distribution",
    "status": "ok",
-   "count": 407,
-   "captured_at": "2026-12-08"
+   "count": 408,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "metamorph",
    "name": "Metamorph Center",
    "status": "ok",
-   "count": 355,
-   "captured_at": "2026-12-08"
+   "count": 359,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "gsgameon",
    "name": "GS-Gameon",
    "status": "ok",
-   "count": 202,
-   "captured_at": "2026-12-08"
+   "count": 204,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "psydeck",
    "name": "Psydeck",
    "status": "ok",
-   "count": 174,
-   "captured_at": "2026-12-08"
+   "count": 176,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "versus",
    "name": "Versus Gamecenter",
    "status": "ok",
    "count": 48,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "halmeshule",
    "name": "Halmeshule",
    "status": "ok",
    "count": 84,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "cappai",
    "name": "Cappai",
    "status": "ok",
    "count": 29,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "spilforsyningen",
    "name": "Spilforsyningen",
    "status": "ok",
-   "count": 401,
-   "captured_at": "2026-12-08"
+   "count": 398,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "pokecards",
    "name": "Pokecards",
    "status": "ok",
    "count": 100,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "ergames",
    "name": "ER-Games",
    "status": "ok",
-   "count": 110,
-   "captured_at": "2026-12-08"
+   "count": 109,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "snydepels",
    "name": "Snydepels",
    "status": "ok",
    "count": 35,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "funshop",
    "name": "Fun-shop",
    "status": "ok",
    "count": 189,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "papand",
    "name": "PapAnd",
    "status": "ok",
    "count": 180,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "tcgshoppen",
    "name": "TCG Shoppen",
    "status": "ok",
-   "count": 31,
-   "captured_at": "2026-12-08"
+   "count": 36,
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "pokeshopdk",
    "name": "Poké-Shop.dk",
    "status": "ok",
    "count": 15,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "cardsdirect",
    "name": "CardsDirect",
    "status": "ok",
    "count": 186,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "airsoftgeek",
    "name": "Airsoftgeek",
    "status": "ok",
    "count": 70,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   },
   {
    "shop": "toysnloot",
@@ -386,33 +386,33 @@
    "name": "Blazes",
    "status": "ok",
    "count": 190,
-   "captured_at": "2026-12-08"
+   "captured_at": "2026-12-09"
   }
  ],
  "stats": {
   "accepted": 3149,
-  "rejected": 38840,
+  "rejected": 38798,
   "unmatched_set": 836,
   "no_rate": 0,
   "rejection_breakdown": {
-   "ikke en af de fem produkttyper": 13083,
-   "enkeltkort (kortnummer i titlen)": 7032,
-   "andet kortspil": 4528,
-   "gradet kort (psa 10)": 2404,
-   "gradet kort (psa)": 1983,
+   "ikke en af de fem produkttyper": 13071,
+   "enkeltkort (kortnummer i titlen)": 7012,
+   "andet kortspil": 4535,
+   "gradet kort (psa 10)": 2392,
+   "gradet kort (psa)": 1975,
    "tilbehoer (sleeves)": 850,
-   "ikke identificeret som Pokemon": 828,
-   "anden produkttype (blister)": 704,
+   "ikke identificeret som Pokemon": 830,
+   "anden produkttype (blister)": 705,
    "tilbehoer (funko)": 573,
    "tilbehoer (binder)": 539,
    "anden produkttype (tin)": 530,
-   "tilbehoer (bamse)": 383,
-   "anden produkttype (mini tin)": 380,
+   "tilbehoer (bamse)": 382,
+   "anden produkttype (mini tin)": 376,
    "anden produkttype (checklane)": 350,
-   "gradet kort (cgc)": 334,
+   "gradet kort (cgc)": 338,
    "tilbehoer (deck box)": 273,
-   "tilbehoer (figur)": 272,
-   "tilbehoer (portfolio)": 221,
+   "tilbehoer (figur)": 271,
+   "tilbehoer (portfolio)": 222,
    "tilbehoer (figure)": 202,
    "tilbehoer (playmat)": 201
   }
