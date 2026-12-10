@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% set active = "butikker" %}
 {% block title %}Butikkerne | PokeArb{% endblock %}
 {% block description %}Alle butikker PokeArb sammenligner: hvor tit de er billigst, hvordan de ligger i forhold til markedet, og hvad de tager i fragt til Danmark.{% endblock %}
 
 {% block content %}
-<h1>Butikkerne</h1>
+<h1 class="page-title">Butikker</h1>
 <p class="lede">
   {{ shops | length }} butikker i {{ country_text }}. Prisindekset er butikkens
   typiske samlede pris i forhold til markedsprisen: 100 er lige på markedet,

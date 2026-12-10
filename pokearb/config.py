@@ -41,6 +41,11 @@ MAX_RATE_LIMIT_RETRIES = 3
 TCGDEX_BASE = "https://api.tcgdex.net/v2"
 TCGDEX_LANGUAGES = ("en", "de", "fr", "nl", "es", "it", "pt")
 
+# Languages the site shows. The shops are still read in full, so the price
+# history of the other languages keeps building and a language can be switched
+# back on here without a gap. Decided 10-12-2026: English and Japanese only.
+SITE_LANGUAGES = ("en", "ja")
+
 # ECB daily reference rates. Rates are quoted as units of CUR per 1 EUR.
 ECB_BASE = "https://data-api.ecb.europa.eu/service/data/EXR"
 ECB_CURRENCIES = ("DKK", "SEK", "NOK", "PLN", "CZK", "HUF", "RON", "BGN", "GBP", "CHF")

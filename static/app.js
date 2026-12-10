@@ -58,34 +58,36 @@
     var on = !!watched[button.dataset.watch];
     button.setAttribute("aria-pressed", on ? "true" : "false");
     button.classList.toggle("is-on", on);
-    var glyph = button.querySelector("[aria-hidden]");
-    if (glyph) glyph.textContent = on ? "\u2605" : "\u2606";
     var label = button.querySelector("[data-watch-label]");
-    if (label) label.textContent = on ? "Overvåges" : "Overvåg";
+    if (label) label.textContent = on ? "På min liste" : "Sæt på min liste";
+  }
+
+  function paintWatchButtons(scope) {
+    Array.prototype.forEach.call((scope || document).querySelectorAll("[data-watch]"), paintWatchButton);
   }
 
   function paintNavCount() {
-    var el = document.getElementById("nav-watch-count");
-    if (!el) return;
     var n = Object.keys(watched).length;
-    el.textContent = n;
-    el.hidden = n === 0;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-watch-count]"), function (el) {
+      el.textContent = n;
+      el.hidden = n === 0;
+    });
   }
   paintNavCount();
+  paintWatchButtons(document);
 
-  var watchButtons = Array.prototype.slice.call(document.querySelectorAll("[data-watch]"));
-  watchButtons.forEach(function (button) {
-    paintWatchButton(button);
-    button.addEventListener("click", function () {
-      var key = button.dataset.watch;
-      if (watched[key]) { delete watched[key]; } else { watched[key] = 1; }
-      writeWatch(watched);
-      watchButtons.forEach(function (other) {
-        if (other.dataset.watch === key) paintWatchButton(other);
-      });
-      paintNavCount();
-      if (typeof window.__paFilter === "function") window.__paFilter();
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest("[data-watch]") : null;
+    if (!button) return;
+    event.preventDefault();
+    var key = button.dataset.watch;
+    if (watched[key]) { delete watched[key]; } else { watched[key] = 1; }
+    writeWatch(watched);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-watch]"), function (other) {
+      if (other.dataset.watch === key) paintWatchButton(other);
     });
+    paintNavCount();
+    if (typeof window.__paFilter === "function") window.__paFilter();
   });
 
   /* ---------------- shipping assumptions ----------------
@@ -158,6 +160,36 @@
         return (parseFloat(a.dataset.total) || 1e12) - (parseFloat(b.dataset.total) || 1e12);
       });
       rows.forEach(function (row) { body.appendChild(row); });
+
+      // The price at the top of a product page follows the cheapest row, so a
+      // changed shipping rate moves it too.
+      var heroTotal = document.querySelector("[data-hero-total]");
+      if (heroTotal && best && table.classList.contains("pa-offers")) {
+        var item = parseFloat(best.dataset.itemDkk);
+        var ship = bestTotal - item;
+        // Take the item price as the table prints it, so the two never differ by a rounding.
+        var itemCell = best.querySelector(".c-item");
+        var itemText = kr(item);
+        if (itemCell) {
+          var copy = itemCell.cloneNode(true);
+          var cellLabel = copy.querySelector(".cell-label");
+          if (cellLabel) copy.removeChild(cellLabel);
+          itemText = copy.textContent.trim() || itemText;
+        }
+        heroTotal.textContent = kr(bestTotal);
+        var heroShop = document.querySelector("[data-hero-shop]");
+        if (heroShop) heroShop.textContent = best.dataset.shop;
+        var heroSplit = document.querySelector("[data-hero-split]");
+        if (heroSplit) {
+          heroSplit.innerHTML = escapeHtml(itemText) + " for varen" + (ship < 0.5 ? " og fri fragt" : " plus " + kr(ship) + " i fragt") +
+            (best.dataset.shipVerified === "1" ? "." : ', som er <a href="#fragt">anslået</a>.');
+        }
+        var heroLink = document.querySelector("[data-hero-link]");
+        if (heroLink && best.dataset.url) {
+          heroLink.href = best.dataset.url;
+          heroLink.firstChild.textContent = "Til " + best.dataset.shop;
+        }
+      }
     });
   }
 
@@ -185,104 +217,191 @@
 
   if (document.querySelector("[data-offers]")) recomputeTotals();
 
-  /* ---------------- search and filters ---------------- */
+  /* ---------------- catalogue ----------------
+     The page "Alle priser". The cards are drawn here from the search index
+     instead of being written into the HTML, so the page stays small however
+     many products there are. Filters live in the address, so a filtered view
+     can be bookmarked and the search field in the header can link straight in. */
 
-  var q = document.getElementById("q");
-  if (q) {
-    var rows = Array.prototype.slice.call(document.querySelectorAll(".product-row"));
-    var blocks = Array.prototype.slice.call(document.querySelectorAll(".set-block"));
-    var fType = document.getElementById("f-type");
-    var fLang = document.getElementById("f-lang");
-    var fCountry = document.getElementById("f-country");
-    var fStock = document.getElementById("f-stock");
-    var fWatch = document.getElementById("f-watch");
+  var TYPE_LABEL = {
+    etb: "Elite Trainer Box", etb_pc: "Pokémon Center ETB", booster_box: "Booster box",
+    booster_bundle: "Booster bundle", upc: "Ultra Premium Collection"
+  };
+  var LANG_LABEL = { en: "engelsk", ja: "japansk", de: "tysk", zh: "kinesisk", ko: "koreansk", fr: "fransk", es: "spansk", it: "italiensk" };
+  var LANG_CODE = { en: "EN", ja: "JP", de: "DE", zh: "CN", ko: "KR", fr: "FR", es: "ES", it: "IT" };
+  var PAGE = 60;
+
+  function cardHtml(row, root) {
+    var deal = row.stock && row.d !== null && row.d !== undefined && row.d >= 5;
+    var label;
+    if (row.tot === null || row.tot === undefined) {
+      label = '<span class="plabel-price plabel-none">ingen pris</span>';
+    } else {
+      label = '<span class="plabel-price">' + kr(row.tot) + '</span>';
+      if (!row.stock) label += '<span class="plabel-note">udsolgt</span>';
+      else if (deal) label += '<span class="plabel-note">' + Math.round(row.d) + ' % under markedet</span>';
+    }
+    var shop = "";
+    if (row.stock && row.shop) {
+      shop = '<span class="card-shop">' + escapeHtml(row.shop) +
+        (row.n > 1 ? " og " + (row.n - 1) + (row.n === 2 ? " anden" : " andre") : "") + '</span>';
+    }
+    return '<li class="card' + (row.stock ? "" : " is-out") + '">' +
+      '<a class="card-link" href="' + root + 'produkt/' + encodeURIComponent(row.k) + '.html">' +
+        '<span class="card-art">' +
+          '<span class="box box-' + row.ty + ' hue-' + row.h + (row.z ? " box-name-" + row.z : "") + '" aria-hidden="true">' +
+            '<svg viewBox="0 0 120 92" focusable="false"><use href="#box-' + row.ty + '"/></svg>' +
+            '<span class="box-name">' + escapeHtml(row.s) + '</span></span>' +
+          '<span class="lang-chip lang-' + row.lg + '">' + (LANG_CODE[row.lg] || row.lg) + '</span>' +
+        '</span>' +
+        '<span class="plabel' + (deal ? " is-deal" : "") + '">' + label + '</span>' +
+        '<span class="card-title">' + escapeHtml(row.s) + '</span>' +
+        '<span class="card-sub">' + (TYPE_LABEL[row.ty] || row.ty) + ", " + (LANG_LABEL[row.lg] || row.lg) + '</span>' +
+        shop +
+      '</a>' +
+      '<button class="watch-btn" type="button" data-watch="' + escapeHtml(row.k) + '" aria-pressed="false" title="Sæt på min liste">' +
+        '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>' +
+        '<span class="sr-only">Sæt ' + escapeHtml(row.t) + ' på min liste</span></button>' +
+    '</li>';
+  }
+
+  var catalogue = document.getElementById("catalogue");
+  var siteQ = document.getElementById("site-q");
+  if (catalogue) initCatalogue(catalogue);
+
+  function initCatalogue(listEl) {
+    var root = listEl.dataset.root || "";
     var counter = document.getElementById("result-count");
     var emptyState = document.getElementById("empty-state");
+    var moreBtn = document.getElementById("load-more");
+    var fCountry = document.getElementById("f-country");
     var fSort = document.getElementById("f-sort");
-    var flatBlock = document.getElementById("flat-block");
-    var flatList = document.getElementById("flat-list");
-    var SORT_KEY = "pokearb.sort.v1";
+    var fStock = document.getElementById("f-stock");
+    var fWatch = document.getElementById("f-watch");
+    var typeChips = Array.prototype.slice.call(document.querySelectorAll("[data-type]"));
+    var langChips = Array.prototype.slice.call(document.querySelectorAll("[data-lang]"));
+    var state = { q: "", type: "", lang: "", country: "", sort: "set", stock: true, watch: false };
+    var rows = [], matches = [], shown = 0;
 
-    // Remember where every row lives, so "Nyeste sæt" can put them back.
-    rows.forEach(function (row, i) { row.__home = row.parentNode; row.__order = i; });
-    if (fSort) {
-      var savedSort = safeGet(SORT_KEY);
-      if (savedSort && fSort.querySelector('option[value="' + savedSort + '"]')) fSort.value = savedSort;
+    // Read the address: ?q=...&type=etb&lang=ja and so on.
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("q")) state.q = params.get("q");
+    if (params.get("type")) state.type = params.get("type");
+    if (params.get("lang")) state.lang = params.get("lang");
+    if (params.get("country")) state.country = params.get("country");
+    if (params.get("sort")) state.sort = params.get("sort");
+    if (params.get("stock") === "0") state.stock = false;
+    if (params.get("watch") === "1") state.watch = true;
+    // A search should find sold-out products too, unless the reader says otherwise.
+    if (state.q && params.get("stock") === null) state.stock = false;
+
+    function paintControls() {
+      if (siteQ) siteQ.value = state.q;
+      typeChips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.type === state.type ? "true" : "false"); });
+      langChips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.lang === state.lang ? "true" : "false"); });
+      if (fCountry) fCountry.value = state.country;
+      if (fSort && fSort.querySelector('option[value="' + state.sort + '"]')) fSort.value = state.sort;
+      if (fStock) fStock.checked = state.stock;
+      if (fWatch) fWatch.checked = state.watch;
     }
 
-    function num(row, attr) {
-      var v = parseFloat(row.dataset[attr]);
-      return isNaN(v) ? null : v;
+    function writeAddress() {
+      var out = new URLSearchParams();
+      if (state.q) out.set("q", state.q);
+      if (state.type) out.set("type", state.type);
+      if (state.lang) out.set("lang", state.lang);
+      if (state.country) out.set("country", state.country);
+      if (state.sort !== "set") out.set("sort", state.sort);
+      if (!state.stock) out.set("stock", "0");
+      if (state.watch) out.set("watch", "1");
+      var qs = out.toString();
+      try { window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "")); } catch (e) {}
     }
 
-    function arrange(mode) {
-      var flat = mode && mode !== "set";
-      if (!flatList) return;
-      if (!flat) {
-        rows.slice().sort(function (a, b) { return a.__order - b.__order; })
-          .forEach(function (row) { row.__home.appendChild(row); });
-        document.body.classList.remove("is-flat");
-        flatBlock.hidden = true;
-        return;
+    function compare(a, b) {
+      var mode = state.sort, va, vb, dir = -1;
+      if (mode === "set") {
+        // Sets on the official list first, newest first; then the rest by how many shops carry them.
+        if (a.m !== b.m) return a.m ? -1 : 1;
+        if ((a.r || "") !== (b.r || "")) return (a.r || "") < (b.r || "") ? 1 : -1;
+        if (a.s !== b.s) return a.m ? (a.s < b.s ? -1 : 1) : (b.n - a.n) || (a.s < b.s ? -1 : 1);
+        return a.__i - b.__i;
       }
-      var sorted = rows.slice().sort(function (a, b) {
-        var va, vb, dir = -1;
-        if (mode === "discount") { va = num(a, "discount"); vb = num(b, "discount"); }
-        else if (mode === "shops") { va = num(a, "shops"); vb = num(b, "shops"); }
-        else if (mode === "price-asc") { va = num(a, "price"); vb = num(b, "price"); dir = 1; }
-        else { va = num(a, "price"); vb = num(b, "price"); }
-        // Missing values always last, whichever direction.
-        if (va === null && vb === null) return a.__order - b.__order;
-        if (va === null) return 1;
-        if (vb === null) return -1;
-        if (va === vb) return a.__order - b.__order;
-        return dir * (va - vb);
-      });
-      sorted.forEach(function (row) { flatList.appendChild(row); });
-      document.body.classList.add("is-flat");
-      flatBlock.hidden = false;
+      if (mode === "discount") { va = a.stock ? a.d : null; vb = b.stock ? b.d : null; }
+      else if (mode === "shops") { va = a.n; vb = b.n; }
+      else if (mode === "price-asc") { va = a.tot; vb = b.tot; dir = 1; }
+      else { va = a.tot; vb = b.tot; }
+      var na = va === null || va === undefined, nb = vb === null || vb === undefined;
+      if (na && nb) return a.__i - b.__i;
+      if (na) return 1;
+      if (nb) return -1;
+      if (va === vb) return a.__i - b.__i;
+      return dir * (va - vb);
     }
 
     function apply() {
-      var term = q.value.trim().toLowerCase();
-      var type = fType.value, lang = fLang.value, country = fCountry.value;
-      var stockOnly = fStock.checked;
-      var watchOnly = fWatch && fWatch.checked;
-      var shown = 0;
-
-      rows.forEach(function (row) {
-        var setName = (row.closest(".set-block") || {}).dataset;
-        var haystack = row.dataset.title + " " + (setName ? setName.set.toLowerCase() : "");
-        var ok = (!term || haystack.indexOf(term) !== -1)
-          && (!type || row.dataset.type === type)
-          && (!lang || row.dataset.lang === lang)
-          && (!country || (row.dataset.countries || "").split(",").indexOf(country) !== -1)
-          && (!stockOnly || row.dataset.stock === "1")
-          && (!watchOnly || !!watched[row.dataset.key]);
-        row.hidden = !ok;
-        if (ok) shown++;
-      });
-
-      var mode = fSort ? fSort.value : "set";
-      arrange(mode);
-      blocks.forEach(function (block) {
-        var visible = block.querySelectorAll(".product-row:not([hidden])").length;
-        block.hidden = visible === 0 || (mode && mode !== "set");
-      });
-      if (flatBlock && mode !== "set") flatBlock.hidden = shown === 0;
-
-      counter.textContent = shown + (shown === 1 ? " produkt" : " produkter") + " vist";
-      if (emptyState) emptyState.hidden = shown !== 0;
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      matches = rows.filter(function (row) {
+        if (state.type && row.ty !== state.type) return false;
+        if (state.lang && row.lg !== state.lang) return false;
+        if (state.country && row.countries.indexOf(state.country) === -1) return false;
+        if (state.stock && !row.stock) return false;
+        if (state.watch && !watched[row.k]) return false;
+        for (var i = 0; i < terms.length; i++) { if (row.__hay.indexOf(terms[i]) === -1) return false; }
+        return true;
+      }).sort(compare);
+      shown = 0;
+      listEl.innerHTML = "";
+      more();
+      counter.textContent = matches.length.toLocaleString("da-DK") + (matches.length === 1 ? " produkt" : " produkter");
+      emptyState.hidden = matches.length !== 0;
+      writeAddress();
     }
 
-    [q, fType, fLang, fCountry, fStock, fWatch, fSort].forEach(function (el) {
-      if (!el) return;
-      el.addEventListener("input", apply);
-      el.addEventListener("change", apply);
+    function more() {
+      var next = matches.slice(shown, shown + PAGE);
+      listEl.insertAdjacentHTML("beforeend", next.map(function (row) { return cardHtml(row, root); }).join(""));
+      shown += next.length;
+      paintWatchButtons(listEl);
+      moreBtn.hidden = shown >= matches.length;
+      if (!moreBtn.hidden) moreBtn.textContent = "Vis " + Math.min(PAGE, matches.length - shown) + " flere";
+    }
+
+    typeChips.forEach(function (chip) {
+      chip.addEventListener("click", function () { state.type = chip.dataset.type; paintControls(); apply(); });
     });
-    if (fSort) fSort.addEventListener("change", function () { safeSet(SORT_KEY, fSort.value); });
-    window.__paFilter = apply;
-    apply();
+    langChips.forEach(function (chip) {
+      chip.addEventListener("click", function () { state.lang = chip.dataset.lang; paintControls(); apply(); });
+    });
+    if (fCountry) fCountry.addEventListener("change", function () { state.country = fCountry.value; apply(); });
+    if (fSort) fSort.addEventListener("change", function () { state.sort = fSort.value; apply(); });
+    if (fStock) fStock.addEventListener("change", function () { state.stock = fStock.checked; apply(); });
+    if (fWatch) fWatch.addEventListener("change", function () { state.watch = fWatch.checked; apply(); });
+    if (moreBtn) moreBtn.addEventListener("click", more);
+    if (siteQ) {
+      siteQ.addEventListener("input", function () { state.q = siteQ.value.trim(); apply(); });
+      // On this page the header search filters in place instead of reloading.
+      siteQ.form.addEventListener("submit", function (event) { event.preventDefault(); siteQ.blur(); });
+    }
+    window.__paFilter = function () { if (state.watch) apply(); };
+
+    paintControls();
+    fetch(listEl.dataset.indexUrl)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        rows = data;
+        rows.forEach(function (row, i) {
+          row.__i = i;
+          row.__hay = (row.t + " " + (row.ty === "etb" || row.ty === "etb_pc" ? "etb " : "") + (LANG_CODE[row.lg] || "")).toLowerCase();
+        });
+        apply();
+      })
+      .catch(function () {
+        counter.textContent = "";
+        listEl.innerHTML = "";
+        emptyState.hidden = false;
+        emptyState.textContent = "Priserne kunne ikke hentes. Prøv at genindlæse siden.";
+      });
   }
 
   /* ---------------- price chart ----------------

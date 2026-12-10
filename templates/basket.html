@@ -1,14 +1,13 @@
 {% extends "base.html" %}
+{% set active = "liste" %}
 {% block title %}Min liste: billigste samlede kurv | PokeArb{% endblock %}
 {% block description %}Find den billigste måde at købe alle dine overvågede produkter på, når hver butik tager fragt én gang pr. ordre.{% endblock %}
 
 {% block content %}
-<h1>Min liste</h1>
+<h1 class="page-title">Min liste</h1>
 <p class="lede">
-  Køber du flere ting, er det sjældent billigst at tage hver vare hos den
-  butik der er billigst på netop den. Hver pakke koster fragt. PokeArb regner
-  den billigste fordeling ud for hele listen, med én fragt pr. butik og fri
-  fragt hvor butikken giver det.
+  PokeArb regner ud, hvor du skal købe varerne på din liste, så den samlede
+  pris med fragt bliver lavest.
 </p>
 
 <div class="basket" id="basket" data-offers-url="{{ root }}data/offers.json" data-root="{{ root }}">
@@ -25,8 +24,8 @@
   <div id="basket-list"></div>
 
   <p class="empty" id="basket-empty" hidden>
-    Listen er tom. Tryk på stjernen ud for et produkt på
-    <a href="{{ root }}index.html">prissiden</a>, eller tilføj det herover.
+    Listen er tom. Tryk på stjernen ved et produkt under
+    <a href="{{ root }}priser.html">priser</a>, eller tilføj det herover.
   </p>
 
   <section id="basket-result" hidden aria-live="polite">
@@ -38,8 +37,8 @@
 </div>
 
 <p class="muted">
-  Listen gemmes kun i din browser. Fragt til butikker uden oplyst sats følger
-  dine egne tal under "Fragtsatser" øverst på siden. Fri fragt-grænser er
+  Listen gemmes kun i din browser. Butikker uden oplyst fragtsats følger
+  <a href="#fragt">fragtsatserne nederst på siden</a>. Grænser for fri fragt er
   omregnet til kroner med dagens kurs og kan afvige lidt ved checkout.
 </p>
 {% endblock %}

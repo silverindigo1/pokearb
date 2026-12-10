@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% set active = "priser" %}
+{% block title %}Alle priser på forseglet Pokémon TCG | PokeArb{% endblock %}
+{% block description %}Søg og filtrér {{ product_count | num }} forseglede Pokémon-produkter efter type, sprog, land og pris. Alle priser i kroner med fragt til Danmark.{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Alle priser</h1>
+
+<form class="filters" id="filters" aria-label="Filtre" onsubmit="return false">
+  <div class="chips chips-toggle" role="group" aria-label="Produkttype">
+    <button class="chip" type="button" data-type="" aria-pressed="true">Alle</button>
+    <button class="chip" type="button" data-type="etb" aria-pressed="false">Elite Trainer Box</button>
+    <button class="chip" type="button" data-type="booster_box" aria-pressed="false">Booster box</button>
+    <button class="chip" type="button" data-type="booster_bundle" aria-pressed="false">Booster bundle</button>
+    <button class="chip" type="button" data-type="upc" aria-pressed="false">Ultra Premium Collection</button>
+    <button class="chip" type="button" data-type="etb_pc" aria-pressed="false">Pokémon Center ETB</button>
+  </div>
+  <div class="chips chips-toggle" role="group" aria-label="Sprog">
+    <button class="chip" type="button" data-lang="" aria-pressed="true">Begge sprog</button>
+    <button class="chip" type="button" data-lang="en" aria-pressed="false">Engelsk</button>
+    <button class="chip" type="button" data-lang="ja" aria-pressed="false">Japansk</button>
+  </div>
+  <div class="filter-row">
+    <div class="field">
+      <label for="f-country">Butikkens land</label>
+      <select id="f-country">
+        <option value="">Alle lande</option>
+        {% for code, label in country_options %}
+        <option value="{{ code }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sort">Sortér efter</label>
+      <select id="f-sort">
+        <option value="set">Nyeste sæt</option>
+        <option value="discount">Mest under markedet</option>
+        <option value="shops">Flest butikker</option>
+        <option value="price-asc">Laveste pris</option>
+        <option value="price-desc">Højeste pris</option>
+      </select>
+    </div>
+    <div class="field field-check">
+      <input type="checkbox" id="f-stock" checked>
+      <label for="f-stock">Kun på lager</label>
+    </div>
+    <div class="field field-check">
+      <input type="checkbox" id="f-watch">
+      <label for="f-watch">Kun min liste</label>
+    </div>
+  </div>
+</form>
+
+<p class="result-count" id="result-count" role="status">Henter priser.</p>
+
+<ul class="shelf-grid" id="catalogue" data-index-url="data/search-index.json" data-root="{{ root }}"></ul>
+
+<p class="more-row"><button class="btn-ghost" type="button" id="load-more" hidden>Vis flere</button></p>
+<p class="empty" id="empty-state" hidden>Ingen produkter passer til filtrene. Prøv at slå "Kun på lager" fra.</p>
+
+<noscript>
+  <p class="empty">Søgning og filtre kræver JavaScript. Alle produkter kan også findes under <a href="saet.html">sæt</a>.</p>
+</noscript>
+{% endblock %}

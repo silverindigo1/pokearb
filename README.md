@@ -90,7 +90,9 @@ tests/             klassifikatortests med rigtige, optagede butikstitler
 
 | Side | Hvad den viser |
 |---|---|
-| `index.html` | noegletal, "Bedste koeb lige nu", soegning, filtre og sortering (nyeste saet, stoerste rabat, flest butikker, pris) |
+| `index.html` | forsiden: "Bedste koeb i dag", "Faldet i pris" og de 12 nyeste saet. Bevidst lille (ca. 35 kB mod 3 MB foer 10-12-2026) |
+| `priser.html` | alle produkter med soegning, filtre (type, sprog, land, lager, min liste) og sortering. Kortene tegnes i browseren ud fra `data/search-index.json`, 60 ad gangen |
+| `saet.html` | alle saet, nyeste foerst, og de produktnavne der ikke kunne matches |
 | `besparelser.html` | alle gode koeb og de stoerste prisforskelle |
 | `liste.html` | Min liste: billigste samlede kurv for de overvaagede produkter |
 | `butikker.html`, `butik/<noegle>.html` | pr. butik: varer paa lager, hvor tit den er billigst, prisindeks, fragtregel |
@@ -375,7 +377,7 @@ satsen butikkens egen og `source_url` peger paa siden den staar paa. Er den
 
 Antagelserne er PokeArbs egne pladsholdere. De praesenteres aldrig som
 butikkens satser: hver gang en bruges, staar der "anslaaet" ved siden af
-beloebet, og laeseren kan rette tallet i "Fragtsatser" oeverst paa siden.
+beloebet, og laeseren kan rette tallet under "Ret fragtsatserne" nederst paa siden.
 Retter man det, regnes alle tabeller om og sorteres igen med det samme, og
 valget gemmes i browseren.
 
@@ -448,12 +450,35 @@ Staar der ogsaa paa siden "Om og kilder", og det boer det blive ved med.
 
 ## Produktbilleder
 
-Der er ingen. Ingen af de butikker, hvis betingelser er tjekket, giver lov til
-at genbruge deres billeder, saa sitet kopierer ikke et eneste af dem. I stedet
-tegner `templates/_tile.html` sin egen grafik ud fra produktnoeglen: samme
-produkt giver samme flise hver gang, saa siden ikke flimrer mellem koersler.
+Der er ingen fotos. Ingen af de butikker, hvis betingelser er tjekket, giver lov
+til at genbruge deres billeder, saa sitet kopierer ikke et eneste af dem. I
+stedet tegner sitet sine egne aesker:
+
+- **Formen viser produkttypen.** De fem tegninger (ETB, Pokemon Center ETB,
+  booster box, booster bundle, Ultra Premium Collection) ligger som
+  `<symbol>` oeverst i `templates/base.html`. `templates/_box.html` saetter en
+  af dem ind og skriver saetnavnet paa forsiden.
+- **Farven viser saettet.** Alle produkter i et saet har samme farve. De tolv
+  farver staar som `.hue-0` til `.hue-11` i `static/style.css`, og
+  `render.assign_hues` fordeler dem i udgivelsesraekkefoelge, saa saet der
+  udkom lige efter hinanden faar farver langt fra hinanden. Et nyt saet lander
+  sidst i raekken, saa de saet der allerede er paa sitet beholder deres farve.
+- **Prisskiltet under hylden** er gult, naar billigste butik ligger mindst 5 %
+  under markedsprisen, og hvidt ellers.
+
 Vil du have rigtige billeder, skal der foerst indhentes tilladelse, og saa boer
 kilden og datoen skrives i `SOURCES.md` som alt andet.
+
+Skrifttypen er Archivo (SIL Open Font License, se `static/fonts/OFL-Archivo.txt`),
+skaaret ned til de tegn og vaegte sitet bruger og lagt i `static/fonts/`, saa
+siden ikke henter noget fra andre servere.
+
+## Sprog paa sitet
+
+Sitet viser kun engelske og japanske produkter. Det styres af
+`SITE_LANGUAGES` i `pokearb/config.py`. Butikkerne laeses stadig i deres
+fulde omfang, saa prishistorikken for de andre sprog bygges videre, og et
+sprog kan slaas til igen uden hul i historikken.
 
 ## Tilladelser
 

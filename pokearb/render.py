@@ -19,7 +19,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import history
-from .config import ASSUMED_SHIPPING_DKK, SHOPS_BY_KEY, SITE_DIR, STATIC_DIR, TEMPLATE_DIR
+from .config import ASSUMED_SHIPPING_DKK, SHOPS_BY_KEY, SITE_DIR, SITE_LANGUAGES, STATIC_DIR, TEMPLATE_DIR
 from .models import CanonicalProduct, slugify
 
 log = logging.getLogger(__name__)
@@ -39,6 +39,14 @@ def money(value: float | None, currency: str) -> str:
         return "-"
     formatted = f"{value:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
     return f"{formatted} {currency}"
+
+
+def num(value) -> str:
+    """Whole number with a dot between the thousands, the Danish way."""
+    try:
+        return f"{int(value):,}".replace(",", ".")
+    except (TypeError, ValueError):
+        return str(value)
 
 
 def dk_date(value: str | None) -> str:
@@ -92,6 +100,71 @@ def tile_art(product) -> dict:
         "angle": 20 + (digest[1] % 50),
         "offset": 18 + (digest[2] % 44),
         "band": 6 + (digest[3] % 10),
+    }
+
+
+# The product drawings. Still original artwork, for the same reason as the
+# tiles above: no shop grants reuse of its photographs. Each product type has
+# its own box shape (templates/base.html holds the five drawings), and every
+# product of a set shares one of twelve colours, so a set is recognisable down
+# a list. The colour is derived from the set name alone, so it never changes
+# between builds.
+BOX_HUES = 12
+
+LANG_CODE = {
+    "en": "EN", "ja": "JP", "de": "DE", "zh": "CN",
+    "ko": "KR", "fr": "FR", "es": "ES", "it": "IT",
+}
+
+
+# Short product type names for cards and lists, where the full label wraps.
+TYPE_SHORT = {
+    "etb": "Elite Trainer Box",
+    "etb_pc": "Pokémon Center ETB",
+    "booster_box": "Booster box",
+    "booster_bundle": "Booster bundle",
+    "upc": "Ultra Premium Collection",
+}
+
+_SET_HUES: dict[str, int] = {}
+
+
+def assign_hues(products) -> None:
+    """Give the sets on the official list their colours in release order.
+
+    Stepping five places round the twelve colours puts sets released next to
+    each other far apart in colour. A new set lands at the end of the order,
+    so the sets already on the site keep the colour they had.
+    """
+    _SET_HUES.clear()
+    ordered = sorted({(p.set_release_date or "", p.set_name) for p in products if p.set_matched})
+    for index, (_, name) in enumerate(ordered):
+        _SET_HUES[name] = (index * 5) % BOX_HUES
+
+
+def set_hue(set_name: str) -> int:
+    if set_name in _SET_HUES:
+        return _SET_HUES[set_name]
+    digest = hashlib.sha1(set_name.strip().lower().encode("utf-8")).digest()
+    return digest[0] % BOX_HUES
+
+
+def name_size(set_name: str) -> str:
+    """How much the set name must shrink to fit on the front of the box."""
+    longest = max((len(word) for word in set_name.split()), default=0)
+    if len(set_name) > 30 or longest > 13:
+        return "xs"
+    if len(set_name) > 17 or longest > 10:
+        return "s"
+    return ""
+
+
+def box_art(product) -> dict:
+    return {
+        "shape": product.product_type.value,
+        "hue": set_hue(product.set_name),
+        "lang": LANG_CODE.get(product.language.value, product.language.value.upper()),
+        "size": name_size(product.set_name),
     }
 
 
@@ -278,7 +351,10 @@ def build_environment() -> Environment:
     env.filters["dkk"] = dkk
     env.filters["money"] = money
     env.filters["dk_date"] = dk_date
+    env.filters["num"] = num
+    env.globals["type_short"] = TYPE_SHORT
     env.globals["tile_art"] = tile_art
+    env.globals["box_art"] = box_art
     env.globals["price_strip"] = price_strip
     env.globals["set_slug"] = set_slug
     return env
@@ -328,6 +404,36 @@ def group_by_set(products: list[CanonicalProduct]) -> list[dict]:
     return ordered
 
 
+LEAD_ORDER = ["etb", "booster_box", "booster_bundle", "etb_pc", "upc"]
+
+
+def lead_product(group: dict):
+    """The product that stands for a set on a card: the English ETB if there is one."""
+
+    def rank(product):
+        kind = product.product_type.value
+        return (
+            product.language.value != "en",
+            LEAD_ORDER.index(kind) if kind in LEAD_ORDER else 99,
+            not product.in_stock_offers,
+        )
+
+    return min(group["products"], key=rank) if group["products"] else None
+
+
+def decorate_groups(groups: list[dict]) -> None:
+    """Add what the set cards show: a lead product and the lowest landed price."""
+    for group in groups:
+        group["lead"] = lead_product(group)
+        totals = [
+            p.cheapest.total_dkk
+            for p in group["products"]
+            if p.in_stock_offers and p.cheapest and p.cheapest.total_dkk is not None
+        ]
+        group["from_total"] = min(totals) if totals else None
+        group["in_stock_count"] = sum(1 for p in group["products"] if p.in_stock_offers)
+
+
 def search_index(products: list[CanonicalProduct]) -> list[dict]:
     rows = []
     for product in products:
@@ -344,17 +450,35 @@ def search_index(products: list[CanonicalProduct]) -> list[dict]:
                 "stock": bool(product.in_stock_offers),
                 "ship": cheapest.shipping_dkk if cheapest else None,
                 "countries": sorted({o.country for o in product.offers}),
+                # Added for the catalogue page, which draws its cards from this file.
+                "tot": cheapest.total_dkk if cheapest else None,
+                "d": product.discount_pct,
+                "n": product.shop_count,
+                "r": product.set_release_date,
+                "m": product.set_matched,
+                "h": set_hue(product.set_name),
+                "z": name_size(product.set_name),
             }
         )
     return rows
 
 
+def shown_products(products: list[CanonicalProduct]) -> list[CanonicalProduct]:
+    """Only the languages the site covers. See SITE_LANGUAGES in config.py."""
+    return [p for p in products if p.language.value in SITE_LANGUAGES]
+
+
 def render_site(payload: dict, products: list[CanonicalProduct]) -> None:
     env = build_environment()
+    products = shown_products(products)
+    assign_hues(products)
     SITE_DIR.mkdir(parents=True, exist_ok=True)
 
     all_history = history.load_all()
     groups = group_by_set(products)
+    decorate_groups(groups)
+    matched_groups = [g for g in groups if g["matched"]]
+    unmatched_groups = sorted((g for g in groups if not g["matched"]), key=lambda g: g["name"].lower())
 
     # "Biggest savings": products where shops differ most, measured in DKK on
     # in-stock offers only, and only where at least two shops are in play.
@@ -413,6 +537,10 @@ def render_site(payload: dict, products: list[CanonicalProduct]) -> None:
         "stats": payload.get("stats", {}),
         "shops": shop_rows,
         "groups": groups,
+        "matched_groups": matched_groups,
+        "unmatched_groups": unmatched_groups,
+        "featured_sets": [g for g in matched_groups if g["lead"] is not None][:12],
+        "in_stock_count": sum(1 for p in products if p.in_stock_offers),
         "product_count": len(products),
         "set_count": len(groups),
         "offer_count": sum(len(p.offers) for p in products),
@@ -426,6 +554,8 @@ def render_site(payload: dict, products: list[CanonicalProduct]) -> None:
         SITE_DIR / "besparelser.html",
         env.get_template("savings.html").render(**root_ctx, savings=savings[:60], all_deals=deal_list[:60]),
     )
+    _write(SITE_DIR / "priser.html", env.get_template("catalogue.html").render(**root_ctx))
+    _write(SITE_DIR / "saet.html", env.get_template("sets.html").render(**root_ctx))
     _write(SITE_DIR / "liste.html", env.get_template("basket.html").render(**root_ctx))
     _write(SITE_DIR / "butikker.html", env.get_template("shops.html").render(**root_ctx))
 

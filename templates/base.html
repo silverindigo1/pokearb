@@ -2,51 +2,112 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}PokeArb{% endblock %}</title>
 <meta name="description" content="{% block description %}PokeArb finder den billigste europæiske butik på forseglede Pokémon TCG-produkter og viser alle priser i kroner, med fragt til Danmark.{% endblock %}">
+<meta name="theme-color" content="#0e1b33">
 <link rel="icon" href="{{ root }}assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="{{ root }}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ root }}assets/style.css">
+<script>
+/* Set the chosen theme before the first paint, so the page does not flash. */
+try { var t = localStorage.getItem("pokearb.theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip" href="#indhold">Spring til indhold</a>
 
+{# The five box drawings and the icons. Original artwork: no shop photograph
+   is copied. A box is coloured through the --bx-* custom properties, which
+   the .hue-N classes in style.css set, so one drawing serves every set. #}
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="box-etb" viewBox="0 14 120 92">
+    <path fill="var(--bx-top)" d="M22 34 36 24h62L84 34z"/>
+    <path fill="var(--bx-side)" d="M84 34 98 24v72l-14 10z"/>
+    <path fill="var(--bx-front)" d="M22 34h62v72H22z"/>
+    <path fill="var(--bx-top)" opacity=".42" d="M22 34h62v17H22z"/>
+    <path fill="none" stroke="var(--bx-line)" stroke-width="1.4" d="M22 51.5h62L98 41.5"/>
+  </symbol>
+  <symbol id="box-etb_pc" viewBox="0 14 120 92">
+    <path fill="var(--bx-top)" d="M22 34 36 24h62L84 34z"/>
+    <path fill="var(--bx-side)" d="M84 34 98 24v72l-14 10z"/>
+    <path fill="var(--bx-front)" d="M22 34h62v72H22z"/>
+    <path fill="var(--bx-top)" opacity=".42" d="M22 34h62v17H22z"/>
+    <path fill="none" stroke="var(--bx-line)" stroke-width="1.4" d="M22 51.5h62L98 41.5"/>
+    <path fill="#fff" d="M60 34h24v24z"/>
+    <text x="76.5" y="44.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0e1b33" style="font-stretch:68%">PC</text>
+  </symbol>
+  <symbol id="box-booster_box" viewBox="0 14 120 92">
+    <path fill="var(--bx-top)" d="M8 58 24 46h86L94 58z"/>
+    <path fill="var(--bx-side)" d="M94 58 110 46v48l-16 12z"/>
+    <path fill="var(--bx-front)" d="M8 58h86v48H8z"/>
+    <path fill="var(--bx-side)" d="M42 58a9 9 0 0 0 18 0z"/>
+    <path fill="none" stroke="var(--bx-line)" stroke-width="1.4" stroke-dasharray="3 3" d="M8 70.5h86"/>
+  </symbol>
+  <symbol id="box-booster_bundle" viewBox="0 14 120 92">
+    <path fill="var(--bx-top)" d="M32 56 43 47h50L82 56z"/>
+    <path fill="var(--bx-side)" d="M82 56 93 47v50l-11 9z"/>
+    <path fill="var(--bx-front)" d="M32 56h50v50H32z"/>
+    <path fill="var(--bx-top)" opacity=".5" d="M32 56h50v9H32z"/>
+  </symbol>
+  <symbol id="box-upc" viewBox="0 14 120 92">
+    <path fill="var(--bx-top)" d="M6 32 18 23h92L98 32z"/>
+    <path fill="var(--bx-side)" d="M98 32 110 23v74l-12 9z"/>
+    <path fill="var(--bx-front)" d="M6 32h92v74H6z"/>
+    <path fill="none" stroke="var(--bx-top)" stroke-width="1.6" d="M12 38h80v62H12z"/>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-sets" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 8.5h12V20H4zM8 8.5V4.5h12V16h-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+</svg>
+
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ root }}index.html" aria-label="PokeArb forside">
-      <img src="{{ root }}assets/logo.svg" alt="" width="32" height="32" aria-hidden="true">
-      <span class="brand-name">Poke<span class="brand-accent">Arb</span></span>
+    <a class="brand" href="{{ root }}index.html" aria-label="PokeArb, forside">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path fill="#ffd23f" d="M3 6.5A3.5 3.5 0 0 1 6.5 3h10.1a3.5 3.5 0 0 1 2.5 1l8.9 8.9a3.5 3.5 0 0 1 0 5L18 27.9a3.5 3.5 0 0 1-5 0L4 19a3.5 3.5 0 0 1-1-2.5z"/>
+        <circle cx="9.5" cy="9.5" r="2.4" fill="#0e1b33"/>
+      </svg>
+      <span class="brand-name">PokeArb</span>
     </a>
-    <nav aria-label="Hovedmenu">
-      <ul class="nav">
-        <li><a href="{{ root }}index.html">Priser</a></li>
-        <li><a href="{{ root }}besparelser.html">Bedste køb</a></li>
-        <li><a href="{{ root }}liste.html">Min liste <span class="nav-count" id="nav-watch-count" hidden></span></a></li>
-        <li><a href="{{ root }}butikker.html">Butikker</a></li>
-        <li><a href="{{ root }}samling.html">Samling</a></li>
-        <li><a href="{{ root }}om.html">Om</a></li>
-      </ul>
+    <form class="site-search" action="{{ root }}priser.html" method="get" role="search">
+      <label class="sr-only" for="site-q">Søg efter sæt eller produkt</label>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+      <input type="search" id="site-q" name="q" placeholder="Søg sæt eller produkt" autocomplete="off" enterkeyhint="search">
+    </form>
+    <nav class="topnav" aria-label="Hovedmenu">
+      <a href="{{ root }}priser.html"{% if active == 'priser' %} aria-current="page"{% endif %}>Priser</a>
+      <a href="{{ root }}besparelser.html"{% if active == 'koeb' %} aria-current="page"{% endif %}>Bedste køb</a>
+      <a href="{{ root }}saet.html"{% if active == 'saet' %} aria-current="page"{% endif %}>Sæt</a>
+      <a href="{{ root }}butikker.html"{% if active == 'butikker' %} aria-current="page"{% endif %}>Butikker</a>
+      <a href="{{ root }}liste.html"{% if active == 'liste' %} aria-current="page"{% endif %}>Min liste <span class="nav-count" data-watch-count hidden></span></a>
     </nav>
-    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Skift mellem lyst og mørkt tema">
-      <span aria-hidden="true">&#9681;</span>
-    </button>
   </div>
 </header>
 
-<div class="shipping-bar">
-  <div class="wrap shipping-bar-inner">
-    <p class="shipping-note" role="note">
-      Priserne er <strong>i alt: vare plus fragt til Danmark</strong>. Told og
-      importgebyrer er ikke med.
+<main id="indhold" class="wrap">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-lead">
+      Opdateret {{ generated_at | dk_date }}. Alle priser er i kroner med fragt til Danmark.
+      Told og importgebyrer er ikke med.
     </p>
-    <details class="ship-settings">
-      <summary>Fragtsatser</summary>
+
+    <details class="ship-settings" id="fragt">
+      <summary>Ret fragtsatserne</summary>
       <div class="ship-grid">
         <p class="muted ship-help">
-          Butikker der oplyser deres sats, får den brugt. Resten oplyser
-          den først ved checkout, så de tal herunder er PokeArbs antagelser.
-          Retter du dem, regnes alle priser om med det samme, og valget huskes
-          i din browser.
+          Butikker der oplyser deres sats, får den brugt. Resten oplyser den
+          først ved checkout, så tallene herunder er PokeArbs antagelser i
+          kroner. Retter du dem, regnes priserne om med det samme, og valget
+          huskes i din browser.
         </p>
         {% for code, amount in assumed_shipping | dictsort %}
         <div class="field field-narrow">
@@ -58,32 +119,46 @@
         <button class="btn-ghost" type="button" id="ship-reset">Nulstil</button>
       </div>
     </details>
-  </div>
-</div>
 
-<main id="indhold" class="wrap">
-{% block content %}{% endblock %}
-</main>
+    <nav class="footer-nav" aria-label="Flere sider">
+      <a href="{{ root }}butikker.html">Butikker</a>
+      <a href="{{ root }}samling.html">Min samling</a>
+      <a href="{{ root }}om.html">Om PokeArb og kilderne</a>
+      <button class="link-btn" type="button" id="theme-toggle">Skift mellem lyst og mørkt</button>
+    </nav>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>
-      Opdateret {{ generated_at | dk_date }}.
-      Valutakurser fra {{ fx.as_of | dk_date }}{% if fx.stale %} (genbrugt, ECB svarede ikke ved seneste kørsel){% endif %}.
-    </p>
     <p class="muted">
-      Kilde for valutakurser: Den Europæiske Centralbank. PokeArb omregner de
-      offentliggjorte referencekurser til kroner, hvilket er en bearbejdning af
-      ECB's data. Kurserne kan hentes gratis hos ECB.
-      Sætliste fra TCGdex.
+      Valutakurser fra Den Europæiske Centralbank, {{ fx.as_of | dk_date }}{% if fx.stale %} (genbrugt, ECB svarede ikke ved seneste kørsel){% endif %}.
+      PokeArb omregner referencekurserne til kroner, hvilket er en bearbejdning
+      af ECB's data. Sætliste fra TCGdex.
     </p>
     <p class="muted">
       PokeArb er et uafhængigt prissammenligningsprojekt. Det er hverken
       produceret, støttet af eller tilknyttet Nintendo, Creatures, Game Freak
-      eller The Pokémon Company. Alle varemærker tilhører deres respektive ejere.
+      eller The Pokémon Company. Alle varemærker tilhører deres respektive
+      ejere. Tegningerne af æskerne er PokeArbs egne.
     </p>
   </div>
 </footer>
+
+<nav class="tabbar" aria-label="Genveje">
+  <a href="{{ root }}index.html"{% if active == 'forside' %} aria-current="page"{% endif %}>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Forside</span>
+  </a>
+  <a href="{{ root }}priser.html"{% if active == 'priser' %} aria-current="page"{% endif %}>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span>Priser</span>
+  </a>
+  <a href="{{ root }}besparelser.html"{% if active == 'koeb' %} aria-current="page"{% endif %}>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"/></svg><span>Bedste køb</span>
+  </a>
+  <a href="{{ root }}saet.html"{% if active == 'saet' %} aria-current="page"{% endif %}>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sets"/></svg><span>Sæt</span>
+  </a>
+  <a href="{{ root }}liste.html"{% if active == 'liste' %} aria-current="page"{% endif %}>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span>Min liste</span>
+    <span class="nav-count" data-watch-count hidden></span>
+  </a>
+</nav>
 
 <script src="{{ root }}assets/app.js" defer></script>
 {% block scripts %}{% endblock %}

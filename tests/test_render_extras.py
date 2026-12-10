@@ -70,3 +70,94 @@ def test_offers_data_converts_shipping_rules_to_dkk():
     lich = SHOPS_BY_KEY["lichcards"]
     assert lich.currency == "EUR"
     assert data["shops"]["lichcards"]["free_over"] == round(lich.shipping.free_over * 7.46, 2)
+
+
+# --- the redesign of 10-12-2026: box drawings, set colours, language filter ---
+
+
+def _typed(set_name: str, kind: ProductType, lang: Language, released: str | None, *offers: Offer,
+           matched: bool = True) -> CanonicalProduct:
+    return CanonicalProduct(
+        set_id=set_name.lower() if matched else None, set_name=set_name, set_release_date=released,
+        set_matched=matched, product_type=kind, language=lang, offers=list(offers),
+    )
+
+
+def test_only_english_and_japanese_are_shown():
+    products = [
+        _typed("A", ProductType.ETB, Language.EN, "2026-01-01", _offer("x", 400)),
+        _typed("A", ProductType.BOOSTER_BOX, Language.JA, "2026-01-01", _offer("x", 600)),
+        _typed("A", ProductType.ETB, Language.DE, "2026-01-01", _offer("x", 380)),
+        _typed("A", ProductType.BOOSTER_BOX, Language.ZH, "2026-01-01", _offer("x", 200)),
+        _typed("A", ProductType.BOOSTER_BOX, Language.KO, "2026-01-01", _offer("x", 250)),
+    ]
+    assert [p.language.value for p in render.shown_products(products)] == ["en", "ja"]
+
+
+def test_a_set_keeps_one_colour_and_neighbours_differ():
+    sets = [("Old", "2024-01-01"), ("Middle", "2025-01-01"), ("New", "2026-01-01")]
+    products = [_typed(n, k, Language.EN, d, _offer("x", 400))
+                for n, d in sets for k in (ProductType.ETB, ProductType.BOOSTER_BOX)]
+    render.assign_hues(products)
+    try:
+        by_set = {n: {render.box_art(p)["hue"] for p in products if p.set_name == n} for n, _ in sets}
+        assert all(len(hues) == 1 for hues in by_set.values())           # every product of a set shares it
+        assert len({next(iter(h)) for h in by_set.values()}) == 3        # sets released in a row differ
+        before = dict(render._SET_HUES)
+        newer = _typed("Newest", ProductType.ETB, Language.EN, "2026-06-01", _offer("x", 400))
+        render.assign_hues(products + [newer])
+        assert {n: render._SET_HUES[n] for n in before} == before        # a new set moves nobody
+    finally:
+        render._SET_HUES.clear()
+
+
+def test_box_art_names_the_shape_language_and_text_size():
+    etb = _typed("Surging Sparks", ProductType.ETB, Language.EN, "2024-11-08", _offer("x", 400))
+    jp = _typed("Miracle Twin Soleil Lune Special", ProductType.BOOSTER_BOX, Language.JA, None, _offer("x", 400),
+                matched=False)
+    assert render.box_art(etb) == {"shape": "etb", "hue": render.set_hue("Surging Sparks"), "lang": "EN", "size": ""}
+    assert render.box_art(jp)["shape"] == "booster_box" and render.box_art(jp)["lang"] == "JP"
+    assert render.name_size("151") == ""
+    assert render.name_size("Prismatic Evolutions") == "s"
+    assert render.name_size("Miracle Twin Soleil Lune Special") == "xs"
+    assert 0 <= render.set_hue("Anything At All") < render.BOX_HUES
+
+
+def test_search_index_carries_what_the_catalogue_draws():
+    deal = _typed("Set A", ProductType.ETB, Language.EN, "2026-01-01",
+                  _offer("x", 800), _offer("y", 1000), _offer("z", 1050))
+    gone = _typed("Set B", ProductType.BOOSTER_BOX, Language.JA, None, _offer("x", 500, in_stock=False), matched=False)
+    rows = {row["k"]: row for row in render.search_index([deal, gone])}
+    a, b = rows[deal.key], rows[gone.key]
+    assert a["tot"] == 800 and a["d"] == 20.0 and a["n"] == 3 and a["m"] is True and a["r"] == "2026-01-01"
+    assert a["stock"] is True and a["ty"] == "etb" and a["lg"] == "en"
+    assert b["stock"] is False and b["d"] is None and b["m"] is False and b["tot"] == 500
+    assert a["h"] == render.set_hue("Set A") and "z" in a
+
+
+def test_site_renders_small_front_page_and_new_pages(tmp_path, monkeypatch):
+    """The front page used to carry every product (3 MB). It must stay a summary."""
+    monkeypatch.setattr(render, "SITE_DIR", tmp_path)
+    monkeypatch.setattr(render.history, "load_all", lambda: {})
+    products = []
+    for i in range(40):
+        products.append(_typed(f"Set {i:02d}", ProductType.ETB, Language.EN, f"2025-{1 + i % 12:02d}-01",
+                               _offer("matraws", 400 + i), _offer("tcgviert", 450 + i), _offer("godofcards", 470 + i)))
+        products.append(_typed(f"Set {i:02d}", ProductType.BOOSTER_BOX, Language.DE, f"2025-{1 + i % 12:02d}-01",
+                               _offer("matraws", 900 + i)))
+    payload = {"generated_at": "2026-12-10", "fx": {"as_of": "2026-12-10", "rates": {"EUR": 1.0, "DKK": 7.46}},
+               "shops": [{"shop": "matraws", "name": "Matraws", "status": "ok", "count": 80, "captured_at": "2026-12-10"}],
+               "stats": {}}
+    try:
+        render.render_site(payload, products)
+    finally:
+        render._SET_HUES.clear()
+    index = (tmp_path / "index.html").read_text("utf-8")
+    assert len(index) < 120_000
+    assert 0 < index.count('<li class="card') <= 30             # a shelf of deals and 12 sets, not the catalogue
+    for page in ("priser.html", "saet.html", "besparelser.html", "butikker.html", "liste.html"):
+        assert (tmp_path / page).exists(), page
+    assert len(list((tmp_path / "produkt").glob("*.html"))) == 40        # the German boxes are not on the site
+    assert "-de-" not in "".join(p.name for p in (tmp_path / "produkt").iterdir())
+    one = next((tmp_path / "produkt").iterdir()).read_text("utf-8")
+    assert 'href="#box-etb"' in one and "data-hero-total" in one

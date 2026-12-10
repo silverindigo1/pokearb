@@ -1,0 +1,14 @@
+{# A set on the shelf, shown through its lead product. Expects `group`. #}
+{% set product = group.lead %}
+<li class="card card-set">
+  <a class="card-link" href="{{ root }}saet/{{ group.slug }}.html">
+    <span class="card-art">{% include "_box.html" %}</span>
+    <span class="plabel">
+      {% if group.from_total %}<span class="plabel-from">fra</span> <span class="plabel-price">{{ group.from_total | dkk }}</span>
+      {% else %}<span class="plabel-price plabel-none">udsolgt</span>{% endif %}
+    </span>
+    <span class="card-title">{{ group.name }}</span>
+    <span class="card-sub">{% if group.release_date %}{{ group.release_date | dk_date }}{% else %}Dato ukendt{% endif %}</span>
+    <span class="card-shop">{{ group['products'] | length }} {{ 'produkt' if group['products'] | length == 1 else 'produkter' }}</span>
+  </a>
+</li>

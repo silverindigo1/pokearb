@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set active = "butikker" %}
 {% block title %}{{ shop.name }}: priser og fragt | PokeArb{% endblock %}
 {% block description %}Hvor tit {{ shop.name }} er billigst, og hvad butikken tager i fragt til Danmark.{% endblock %}
 
@@ -10,7 +11,7 @@
   <span>{{ shop.name }}</span>
 </nav>
 
-<h1>{{ shop.name }}</h1>
+<h1 class="page-title">{{ shop.name }}</h1>
 <p class="muted">
   {{ shop.country }}, priser i {{ shop.currency }}.
   <a href="{{ shop.url }}" rel="nofollow noopener" target="_blank">Til butikken<span class="sr-only">, åbner i nyt vindue</span></a>
@@ -37,27 +38,17 @@
 
 <h2>Fragt til Danmark</h2>
 <p>
-  {{ shop.rule }}{% if not shop.rule.endswith('.') %}.{% endif %}
-  {% if shop.rule_verified and shop.rule_url %}Kilde: <a href="{{ shop.rule_url }}" rel="nofollow noopener" target="_blank">butikkens fragtside</a>.{% elif not shop.rule_verified %}Satsen kan rettes under "Fragtsatser" øverst på siden.{% endif %}
+  {{ shop.rule }}{% if not shop.rule.endswith('.') %}.{% endif %}{{ ' ' }}
+  {% if shop.rule_verified and shop.rule_url %}Kilde: <a href="{{ shop.rule_url }}" rel="nofollow noopener" target="_blank">butikkens fragtside</a>.{% elif not shop.rule_verified %}Satsen kan <a href="#fragt">rettes nederst på siden</a>.{% endif %}
 </p>
 
 <h2>Her er {{ shop.name }} billigst</h2>
 {% if st.best %}
-<ul class="product-list">
+<ul class="row-list row-list-2">
   {% for product in st.best[:40] %}
-  <li class="product-row">
-    <a class="product-link" href="{{ root }}produkt/{{ product.key }}.html">
-      {% include "_tile.html" %}
-      <span class="product-label">
-        <span class="product-name">{{ product.title_da }}</span>
-        <span class="product-tags"><span class="tag">{{ product.shop_count }} butikker</span></span>
-      </span>
-    </a>
-    <span class="product-price">
-      <strong class="price">{{ product.cheapest.total_dkk | dkk }}</strong>
-      {% if product.discount_pct and product.discount_pct >= 1 %}<span class="saving">{{ product.discount_pct | round(0) | int }} % under markedet</span>{% endif %}
-    </span>
-  </li>
+  {% with row_price = product.cheapest.total_dkk,
+          row_note = ((product.discount_pct | round(0) | int) ~ " % under markedet") if product.discount_pct and product.discount_pct >= 1 else "",
+          row_note_class = "is-good" %}{% include "_row.html" %}{% endwith %}
   {% endfor %}
 </ul>
 {% else %}

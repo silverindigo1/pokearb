@@ -1,0 +1,15 @@
+{# A compact line for long lists. Expects `product`, `row_price` and
+   optionally `row_note` with `row_note_class`. #}
+<li class="row">
+  <a class="row-link" href="{{ root }}produkt/{{ product.key }}.html">
+    {% with box_class = "box-sm" %}{% include "_box.html" %}{% endwith %}
+    <span class="row-body">
+      <span class="row-title">{{ product.set_name }}</span>
+      <span class="row-sub">{{ type_short[product.product_type.value] }}, {{ product.language.label_da | lower }}</span>
+    </span>
+    <span class="row-price">
+      <strong>{{ row_price | dkk }}</strong>
+      {% if row_note is defined and row_note %}<span class="row-note {{ row_note_class | default('') }}">{{ row_note }}</span>{% endif %}
+    </span>
+  </a>
+</li>

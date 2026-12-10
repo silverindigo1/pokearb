@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set active = "saet" %}
+{% block title %}Alle sæt | PokeArb{% endblock %}
+{% block description %}Alle Pokémon TCG-sæt med forseglede produkter hos de butikker PokeArb følger, nyeste først.{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Sæt</h1>
+<p class="lede">{{ matched_groups | length }} sæt, nyeste først.</p>
+
+<ul class="shelf-grid">
+  {% for group in matched_groups %}{% if group.lead %}{% include "_set_card.html" %}{% endif %}{% endfor %}
+</ul>
+
+{% if unmatched_groups %}
+<details class="fold">
+  <summary>{{ unmatched_groups | length }} andre produktnavne</summary>
+  <p class="muted">
+    Navne som butikkerne bruger, og som ikke findes på den officielle sætliste.
+    Det er mest japanske, kinesiske og koreanske udgivelser. De står som butikken skrev dem.
+  </p>
+  <ul class="name-list">
+    {% for group in unmatched_groups %}
+    <li><a href="saet/{{ group.slug }}.html">{{ group.name }}</a>{% if group.from_total %} <span class="muted">fra {{ group.from_total | dkk }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
+{% endblock %}

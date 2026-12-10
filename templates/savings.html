@@ -1,18 +1,18 @@
 {% extends "base.html" %}
+{% set active = "koeb" %}
 {% block title %}Bedste køb og største besparelser | PokeArb{% endblock %}
 {% block description %}Produkter hvor den billigste butik ligger klart under markedsprisen, og hvor butikkernes priser ligger længst fra hinanden.{% endblock %}
 
 {% block content %}
-<h1>Bedste køb</h1>
+<h1 class="page-title">Bedste køb</h1>
 <p class="lede">
-  Her ligger den billigste samlede pris mindst 5 % under markedsprisen.
-  Markedsprisen er medianen af alle butikker der har varen på lager, og
-  kræver mindst tre af dem.
+  Billigste butik ligger mindst 5 % under markedsprisen, som er medianen af
+  de butikker der har varen på lager. Der skal være mindst 3.
 </p>
 
 {% if all_deals %}
-<ul class="deal-grid">
-  {% for product in all_deals %}{% include "_deal_card.html" %}{% endfor %}
+<ul class="shelf-grid">
+  {% for product in all_deals %}{% include "_card.html" %}{% endfor %}
 </ul>
 {% else %}
 <p class="empty">Ingen produkter ligger lige nu 5 % eller mere under markedsprisen.</p>
@@ -20,9 +20,7 @@
 
 <h2>Største prisforskelle</h2>
 <p class="muted">
-  Forskellen mellem den billigste og den dyreste butik, på varer mindst to
-  butikker har på lager, regnet på den samlede pris med fragt til Danmark.
-  Told og importgebyrer er ikke med.
+  Forskellen mellem billigste og dyreste butik på varer, som mindst 2 butikker har på lager.
 </p>
 
 {% if savings %}

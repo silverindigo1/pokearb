@@ -1,0 +1,31 @@
+{# A product on the shelf: the box, the price label hanging from the shelf
+   edge, then what it is and who sells it. Expects `product`. #}
+{% set cheapest = product.cheapest %}
+{% set in_stock = product.in_stock_offers | length > 0 %}
+{% set deal = in_stock and product.discount_pct is not none and product.discount_pct >= 5 %}
+<li class="card{% if not in_stock %} is-out{% endif %}">
+  <a class="card-link" href="{{ root }}produkt/{{ product.key }}.html">
+    <span class="card-art">
+      {% include "_box.html" %}
+      <span class="lang-chip lang-{{ product.language.value }}" title="{{ product.language.label_da }}">{{ box_art(product).lang }}</span>
+    </span>
+    <span class="plabel{% if deal %} is-deal{% endif %}">
+      {% if cheapest %}
+      <span class="plabel-price">{{ cheapest.total_dkk | dkk }}</span>
+      {% if not in_stock %}<span class="plabel-note">udsolgt</span>
+      {% elif deal %}<span class="plabel-note">{{ product.discount_pct | round(0) | int }} % under markedet</span>{% endif %}
+      {% else %}
+      <span class="plabel-price plabel-none">ingen pris</span>
+      {% endif %}
+    </span>
+    <span class="card-title">{{ product.set_name }}</span>
+    <span class="card-sub">{{ type_short[product.product_type.value] }}, {{ product.language.label_da | lower }}</span>
+    {% if cheapest and in_stock %}
+    <span class="card-shop">{{ cheapest.shop_name }}{% if product.shop_count > 1 %} og {{ product.shop_count - 1 }} {{ 'anden' if product.shop_count == 2 else 'andre' }}{% endif %}</span>
+    {% endif %}
+  </a>
+  <button class="watch-btn" type="button" data-watch="{{ product.key }}" aria-pressed="false" title="Sæt på min liste">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
+    <span class="sr-only">Sæt {{ product.title_da }} på min liste</span>
+  </button>
+</li>

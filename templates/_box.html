@@ -1,0 +1,7 @@
+{# One product drawn as a box: the shape says which product type it is, the
+   colour says which set. Original artwork, see base.html and the README. #}
+{% set art = box_art(product) %}
+<span class="box box-{{ art.shape }} hue-{{ art.hue }}{% if art.size %} box-name-{{ art.size }}{% endif %}{% if box_class is defined and box_class %} {{ box_class }}{% endif %}" aria-hidden="true">
+  <svg viewBox="0 0 120 92" focusable="false"><use href="#box-{{ art.shape }}"/></svg>
+  <span class="box-name">{{ product.set_name }}</span>
+</span>
