@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 90
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@v4
@@ -75,4 +75,16 @@ jobs:
           path: site
 
       - id: deploy
+        uses: actions/deploy-pages@v4
+        # GitHub's publish step fails now and then for reasons on their side
+        # (3 of 30 runs in Nov-Dec 2026). The prices are already saved by then,
+        # so wait and try once more instead of failing the whole run.
+        continue-on-error: true
+
+      - name: Vent foer nyt publiceringsforsoeg
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 120
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
