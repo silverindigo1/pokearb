@@ -86,6 +86,9 @@ class Offer:
     shipping_dkk: float | None = None
     # False when the shop publishes no rate and shipping_dkk is our assumption.
     shipping_verified: bool = False
+    # Address of the shop's own product picture, when its feed gives one. The
+    # picture is never copied: the site only points the browser at it.
+    image: str | None = None
 
     @property
     def pre_order(self) -> bool:
@@ -123,6 +126,21 @@ class CanonicalProduct:
     product_type: ProductType
     language: Language
     offers: list[Offer] = field(default_factory=list)
+
+    @property
+    def image(self) -> str | None:
+        """The picture to show for the product: the one from the shop the reader is sent to.
+
+        Falls back to any shop that has one, in-stock shops first, so a product
+        still gets a picture when the cheapest shop's feed has none.
+        """
+        best = self.cheapest
+        if best is not None and best.image:
+            return best.image
+        for offer in self.sorted_offers():
+            if offer.image:
+                return offer.image
+        return None
 
     @property
     def key(self) -> str:

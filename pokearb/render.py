@@ -19,7 +19,9 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import history
-from .config import ASSUMED_SHIPPING_DKK, SHOPS_BY_KEY, SITE_DIR, SITE_LANGUAGES, STATIC_DIR, TEMPLATE_DIR
+from .config import (
+    ASSUMED_SHIPPING_DKK, SHOPS_BY_KEY, SHOW_SHOP_IMAGES, SITE_DIR, SITE_LANGUAGES, STATIC_DIR, TEMPLATE_DIR,
+)
 from .models import CanonicalProduct, slugify
 
 log = logging.getLogger(__name__)
@@ -353,6 +355,7 @@ def build_environment() -> Environment:
     env.filters["dk_date"] = dk_date
     env.filters["num"] = num
     env.globals["type_short"] = TYPE_SHORT
+    env.globals["show_images"] = SHOW_SHOP_IMAGES
     env.globals["tile_art"] = tile_art
     env.globals["box_art"] = box_art
     env.globals["price_strip"] = price_strip
@@ -458,6 +461,7 @@ def search_index(products: list[CanonicalProduct]) -> list[dict]:
                 "m": product.set_matched,
                 "h": set_hue(product.set_name),
                 "z": name_size(product.set_name),
+                "img": product.image if SHOW_SHOP_IMAGES else None,
             }
         )
     return rows

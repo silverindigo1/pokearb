@@ -1,0 +1,9 @@
+{# The shop's own picture of the product when its feed gives one, otherwise the
+   drawn box. The picture is loaded from the shop, never copied. If it fails to
+   load, the drawn box takes over. Expects `product`; the parent element gets
+   the class has-shot from the same test. #}
+{% if show_images and product.image %}
+<img class="shot" src="{{ product.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+     onerror="this.parentNode.classList.remove('has-shot');this.remove()">
+{% endif %}
+{% include "_box.html" %}

@@ -46,6 +46,13 @@ TCGDEX_LANGUAGES = ("en", "de", "fr", "nl", "es", "it", "pt")
 # back on here without a gap. Decided 10-12-2026: English and Japanese only.
 SITE_LANGUAGES = ("en", "ja")
 
+# Show the shops' own product pictures in place of the drawn boxes. The
+# pictures are linked from the shop's server, never copied into this
+# repository. Decided by the owner 11-12-2026: the site is for his own use, the
+# address is not shared, and base.html asks search engines not to list it. Set
+# this to False to go back to drawings everywhere, for instance if a shop objects.
+SHOW_SHOP_IMAGES = True
+
 # ECB daily reference rates. Rates are quoted as units of CUR per 1 EUR.
 ECB_BASE = "https://data-api.ecb.europa.eu/service/data/EXR"
 ECB_CURRENCIES = ("DKK", "SEK", "NOK", "PLN", "CZK", "HUF", "RON", "BGN", "GBP", "CHF")

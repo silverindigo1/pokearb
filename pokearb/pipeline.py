@@ -46,7 +46,16 @@ def _last_good_path(shop_key: str):
 
 def save_last_good(shop: Shop, offers: list[Offer]) -> None:
     LAST_GOOD_DIR.mkdir(parents=True, exist_ok=True)
-    payload = {"captured_at": date.today().isoformat(), "offers": [o.to_dict() for o in offers]}
+    # last_good keeps every listing of the shop, most of them single cards the
+    # site never shows. Picture addresses are left out here, or they would add
+    # several megabytes to the repository every day. A shop that fails one day
+    # therefore shows that day without its own pictures.
+    rows = []
+    for offer in offers:
+        row = offer.to_dict()
+        row.pop("image", None)
+        rows.append(row)
+    payload = {"captured_at": date.today().isoformat(), "offers": rows}
     _last_good_path(shop.key).write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")), "utf-8"
     )

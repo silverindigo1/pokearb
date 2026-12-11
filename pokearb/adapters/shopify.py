@@ -73,6 +73,8 @@ class ShopifyAdapter(ShopAdapter):
             if not handle or not title:
                 continue
             url = f"{base}/products/{handle}"
+            images = product.get("images") or []
+            product_image = images[0].get("src") if images and isinstance(images[0], dict) else None
             variants = product.get("variants") or []
             for variant in variants:
                 price = variant.get("price")
@@ -96,6 +98,7 @@ class ShopifyAdapter(ShopAdapter):
                         url=url,
                         amount=amount,
                         in_stock=bool(variant.get("available")),
+                        image=(variant.get("featured_image") or {}).get("src") or product_image,
                     )
                 )
         return out

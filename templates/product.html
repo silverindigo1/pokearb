@@ -15,8 +15,8 @@
 </nav>
 
 <div class="phero">
-  <div class="phero-art">
-    {% include "_box.html" %}
+  <div class="phero-art{% if show_images and product.image %} has-shot{% endif %}">
+    {% include "_art.html" %}
   </div>
   <div class="phero-body">
     <h1>{{ product.set_name }} <span class="phero-type">{{ product.product_type.label_da }}</span></h1>

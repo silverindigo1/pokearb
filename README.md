@@ -450,9 +450,28 @@ Staar der ogsaa paa siden "Om og kilder", og det boer det blive ved med.
 
 ## Produktbilleder
 
-Der er ingen fotos. Ingen af de butikker, hvis betingelser er tjekket, giver lov
-til at genbruge deres billeder, saa sitet kopierer ikke et eneste af dem. I
-stedet tegner sitet sine egne aesker:
+Sitet viser butikkernes egne produktbilleder, hvor butikkens feed oplyser et.
+Det blev besluttet af ejeren 11-12-2026 paa den forudsaetning, at sitet er
+hans eget vaerktoej og ikke en offentlig tjeneste:
+
+- **Billederne kopieres ikke.** `Offer.image` gemmer kun adressen fra
+  butikkens feed (Shopify: `images[0].src`, WooCommerce: `images[0].thumbnail`),
+  og browseren henter billedet direkte hos butikken. Intet billede ligger i
+  dette repository.
+- **Sitet staar ikke i soegemaskiner.** `templates/base.html` har
+  `<meta name="robots" content="noindex, nofollow">`. Adressen er stadig
+  offentlig for den, der kender den.
+- **Der kan slukkes med 1 linje.** Saet `SHOW_SHOP_IMAGES = False` i
+  `pokearb/config.py`, saa viser sitet tegninger overalt igen. Goer det, hvis
+  en butik beder om det, eller hvis sitet skal goeres til en offentlig
+  tjeneste. Butikkernes betingelser i `SOURCES.md` giver ikke lov til genbrug
+  af billeder, saa til offentlig brug skal der indhentes tilladelse foerst.
+- Et produkt viser billedet fra den billigste butik paa lager, ellers fra den
+  naeste butik der har et. `data/last_good/` gemmer ikke billedadresser, saa
+  en butik der fejler en dag, mangler sine egne billeder den dag.
+
+Hvor der ikke er noget billede, eller det ikke kan hentes, viser sitet sin
+egen tegning af aesken:
 
 - **Formen viser produkttypen.** De fem tegninger (ETB, Pokemon Center ETB,
   booster box, booster bundle, Ultra Premium Collection) ligger som
@@ -460,18 +479,14 @@ stedet tegner sitet sine egne aesker:
   af dem ind og skriver saetnavnet paa forsiden.
 - **Farven viser saettet.** Alle produkter i et saet har samme farve. De tolv
   farver staar som `.hue-0` til `.hue-11` i `static/style.css`, og
-  `render.assign_hues` fordeler dem i udgivelsesraekkefoelge, saa saet der
-  udkom lige efter hinanden faar farver langt fra hinanden. Et nyt saet lander
+  `render.assign_hues` fordeler dem i udgivelsesraekkefoelge. Et nyt saet lander
   sidst i raekken, saa de saet der allerede er paa sitet beholder deres farve.
 - **Prisskiltet under hylden** er gult, naar billigste butik ligger mindst 5 %
   under markedsprisen, og hvidt ellers.
 
-Vil du have rigtige billeder, skal der foerst indhentes tilladelse, og saa boer
-kilden og datoen skrives i `SOURCES.md` som alt andet.
-
 Skrifttypen er Archivo (SIL Open Font License, se `static/fonts/OFL-Archivo.txt`),
 skaaret ned til de tegn og vaegte sitet bruger og lagt i `static/fonts/`, saa
-siden ikke henter noget fra andre servere.
+siden ikke henter skrifttyper fra andre servere.
 
 ## Sprog paa sitet
 

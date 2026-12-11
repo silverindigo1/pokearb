@@ -248,7 +248,9 @@
     }
     return '<li class="card' + (row.stock ? "" : " is-out") + '">' +
       '<a class="card-link" href="' + root + 'produkt/' + encodeURIComponent(row.k) + '.html">' +
-        '<span class="card-art">' +
+        '<span class="card-art' + (row.img ? " has-shot" : "") + '">' +
+          (row.img ? '<img class="shot" src="' + escapeHtml(row.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+            'onerror="this.parentNode.classList.remove(\'has-shot\');this.remove()">' : "") +
           '<span class="box box-' + row.ty + ' hue-' + row.h + (row.z ? " box-name-" + row.z : "") + '" aria-hidden="true">' +
             '<svg viewBox="0 0 120 92" focusable="false"><use href="#box-' + row.ty + '"/></svg>' +
             '<span class="box-name">' + escapeHtml(row.s) + '</span></span>' +

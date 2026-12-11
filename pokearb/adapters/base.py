@@ -11,6 +11,27 @@ from ..models import Offer
 
 log = logging.getLogger(__name__)
 
+THUMB_WIDTH = 480
+
+
+def picture_url(raw) -> str | None:
+    """A shop picture address that is safe to put in a page, or None.
+
+    Only https addresses are kept. Shopify's image server resizes on request,
+    so its pictures are asked for at card size instead of full size, which
+    spares both the reader's data and the shop's bandwidth.
+    """
+    if not isinstance(raw, str):
+        return None
+    url = raw.strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    if not url.startswith("https://") or len(url) > 600 or any(c in url for c in '"<>\\ \n\t'):
+        return None
+    if ("cdn.shopify.com" in url or "/cdn/shop/" in url) and "width=" not in url:
+        url += ("&" if "?" in url else "?") + f"width={THUMB_WIDTH}"
+    return url
+
 
 class ShopAdapter(ABC):
     """One adapter per storefront technology, not per shop."""
@@ -32,6 +53,7 @@ class ShopAdapter(ABC):
         amount: float,
         in_stock: bool,
         currency: str | None = None,
+        image: str | None = None,
     ) -> Offer:
         return Offer(
             shop_key=self.shop.key,
@@ -45,4 +67,5 @@ class ShopAdapter(ABC):
             title=html.unescape(title).strip(),
             url=url,
             captured_at=date.today().isoformat(),
+            image=picture_url(image),
         )

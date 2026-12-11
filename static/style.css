@@ -345,6 +345,24 @@ main { padding-bottom: 3rem; }
 .hue-10 { --bx-front: oklch(0.62 0.200 352); --bx-side: oklch(0.48 0.170 352); --bx-top: oklch(0.78 0.144 352); --bx-ink: #fff; }
 .hue-11 { --bx-front: oklch(0.37 0.075 262); --bx-side: oklch(0.25 0.060 262); --bx-top: oklch(0.55 0.060 262); --bx-ink: #fff; }
 
+/* ---------- shop pictures ----------
+   Where a shop's feed gives a picture, it stands on the shelf in place of the
+   drawn box. The drawn box stays in the page underneath and shows again if
+   the picture fails to load. */
+
+.has-shot > .box { display: none; }
+.shot { display: block; object-fit: contain; object-position: center bottom; background: #fff; }
+.card-art .shot { position: absolute; left: 12px; right: 12px; top: 10px; bottom: 0; width: calc(100% - 24px); height: calc(100% - 10px); border-radius: 6px 6px 0 0; }
+.card.is-out .shot { filter: grayscale(0.9); opacity: 0.55; }
+.row-art { flex: none; display: flex; align-items: flex-end; justify-content: center; width: 58px; height: 46px; }
+.row-art .shot { width: 100%; height: 100%; border-radius: 4px; }
+.phero-art.has-shot { background: #fff; height: 230px; padding: 12px 12px 0; }
+.phero-art { position: relative; }
+.phero-art .shot { position: absolute; left: 14px; right: 14px; top: 12px; bottom: 0; width: calc(100% - 28px); height: calc(100% - 12px); }
+@media (min-width: 48rem) {
+  .phero-art.has-shot { height: auto; padding: 20px 20px 0; }
+}
+
 /* ---------- the price label ---------- */
 
 .plabel {

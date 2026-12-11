@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from pokearb import render
 from pokearb.config import SHOPS_BY_KEY
 from pokearb.models import CanonicalProduct, Language, Offer, ProductType
@@ -161,3 +163,107 @@ def test_site_renders_small_front_page_and_new_pages(tmp_path, monkeypatch):
     assert "-de-" not in "".join(p.name for p in (tmp_path / "produkt").iterdir())
     one = next((tmp_path / "produkt").iterdir()).read_text("utf-8")
     assert 'href="#box-etb"' in one and "data-hero-total" in one
+
+
+# --- shop pictures, added 11-12-2026 ------------------------------------------
+
+
+def test_picture_addresses_are_checked_before_they_reach_a_page():
+    from pokearb.adapters.base import picture_url
+
+    assert picture_url("https://cdn.shopify.com/s/files/1/x/box.jpg?v=3") == "https://cdn.shopify.com/s/files/1/x/box.jpg?v=3&width=480"
+    assert picture_url("//shop.example/cdn/shop/files/box.png") == "https://shop.example/cdn/shop/files/box.png?width=480"
+    assert picture_url("https://shop.example/wp-content/uploads/box-300x300.jpg") == "https://shop.example/wp-content/uploads/box-300x300.jpg"
+    for bad in (None, "", 7, "http://shop.example/box.jpg", "javascript:alert(1)", 'https://shop.example/a"onerror="x.jpg',
+                "https://shop.example/a b.jpg", "https://shop.example/<b>.jpg", "https://shop.example/" + "a" * 700):
+        assert picture_url(bad) is None, bad
+
+
+def test_shop_readers_keep_the_picture_from_the_feed():
+    from pokearb.adapters.shopify import ShopifyAdapter
+    from pokearb.adapters.woocommerce import WooCommerceAdapter
+    from pokearb.config import SHOPS
+
+    class Quiet:
+        def set_host_delay(self, *args):
+            pass
+
+    shopify = ShopifyAdapter(next(s for s in SHOPS if s.adapter == "shopify"), Quiet())
+    offers = shopify._offers_from_products([
+        {"handle": "etb", "title": "Set A Elite Trainer Box", "images": [{"src": "https://cdn.shopify.com/a.jpg?v=1"}],
+         "variants": [{"price": "400.00", "available": True, "title": "Default Title"}]},
+        {"handle": "bb", "title": "Set A Booster Box", "images": [{"src": "https://cdn.shopify.com/b.jpg?v=1"}],
+         "variants": [{"price": "900.00", "available": True, "title": "Default Title",
+                       "featured_image": {"src": "https://cdn.shopify.com/variant.jpg?v=2"}}]},
+        {"handle": "bare", "title": "Set A Booster Bundle", "images": [], "variants": [{"price": "200.00", "available": False}]},
+    ])
+    assert [o.image for o in offers] == [
+        "https://cdn.shopify.com/a.jpg?v=1&width=480", "https://cdn.shopify.com/variant.jpg?v=2&width=480", None]
+
+    woo = WooCommerceAdapter(next(s for s in SHOPS if s.adapter == "woocommerce"), Quiet())
+    base = {"name": "Set A ETB", "permalink": "https://shop.example/etb", "is_in_stock": True,
+            "prices": {"price": "40000", "currency_minor_unit": 2, "currency_code": "DKK"}}
+    with_thumb = woo._offer_from_product({**base, "images": [{"src": "https://shop.example/full.jpg", "thumbnail": "https://shop.example/thumb.jpg"}]})
+    without = woo._offer_from_product({**base, "images": []})
+    assert with_thumb.image == "https://shop.example/thumb.jpg" and without.image is None
+
+
+def test_old_price_files_without_pictures_still_load():
+    raw = _offer("x", 400).to_dict()
+    raw.pop("image")
+    assert Offer.from_dict(raw).image is None
+
+
+def test_product_picture_comes_from_the_shop_the_reader_is_sent_to():
+    cheap, dear, gone = _offer("a", 400), _offer("b", 500), _offer("c", 300, in_stock=False)
+    product = _typed("Set A", ProductType.ETB, Language.EN, "2026-01-01", dear, cheap, gone)
+    assert product.image is None
+    dear.image = "https://b.example/box.jpg"
+    assert product.image == "https://b.example/box.jpg"          # cheapest has none: next best shop
+    gone.image = "https://c.example/box.jpg"
+    assert product.image == "https://b.example/box.jpg"          # a sold-out shop does not win over one in stock
+    cheap.image = "https://a.example/box.jpg"
+    assert product.image == "https://a.example/box.jpg"          # the cheapest shop's own picture when it has one
+
+
+def test_pictures_show_on_the_site_and_can_be_switched_off(tmp_path, monkeypatch):
+    monkeypatch.setattr(render, "SITE_DIR", tmp_path)
+    monkeypatch.setattr(render.history, "load_all", lambda: {})
+    pictured = _offer("matraws", 400); pictured.image = "https://cdn.shopify.com/box.jpg?v=1&width=480"
+    products = [
+        _typed("Set A", ProductType.ETB, Language.EN, "2026-01-01", pictured, _offer("tcgviert", 450), _offer("godofcards", 470)),
+        _typed("Set B", ProductType.ETB, Language.EN, "2026-02-01", _offer("matraws", 500)),
+    ]
+    payload = {"generated_at": "2026-12-11", "fx": {"as_of": "2026-12-11", "rates": {"EUR": 1.0, "DKK": 7.46}},
+               "shops": [{"shop": "matraws", "name": "Matraws", "status": "ok", "count": 2, "captured_at": "2026-12-11"}], "stats": {}}
+
+    def build(show):
+        monkeypatch.setattr(render, "SHOW_SHOP_IMAGES", show)
+        try:
+            render.render_site(payload, products)
+        finally:
+            render._SET_HUES.clear()
+        page = (tmp_path / "produkt" / f"{products[0].key}.html").read_text("utf-8")
+        index = json.loads((tmp_path / "data" / "search-index.json").read_text("utf-8"))
+        return page, {row["k"]: row["img"] for row in index}, (tmp_path / "index.html").read_text("utf-8")
+
+    page, imgs, front = build(True)
+    assert 'class="shot" src="https://cdn.shopify.com/box.jpg?v=1&amp;width=480"' in page
+    assert 'referrerpolicy="no-referrer"' in page and 'href="#box-etb"' in page      # the drawing stays as the fallback
+    assert imgs == {products[0].key: "https://cdn.shopify.com/box.jpg?v=1&width=480", products[1].key: None}
+    assert '<meta name="robots" content="noindex, nofollow">' in front           # the site stays out of search engines
+
+    page, imgs, _ = build(False)
+    assert 'class="shot"' not in page and set(imgs.values()) == {None}
+
+
+def test_fallback_file_leaves_pictures_out(tmp_path, monkeypatch):
+    from pokearb import pipeline
+
+    monkeypatch.setattr(pipeline, "LAST_GOOD_DIR", tmp_path)
+    shop = SHOPS_BY_KEY["matraws"]
+    offer = _offer("matraws", 400); offer.image = "https://cdn.shopify.com/box.jpg?v=1&width=480"
+    pipeline.save_last_good(shop, [offer])
+    assert "image" not in (tmp_path / "matraws.json").read_text("utf-8")
+    back = pipeline.load_last_good(shop)
+    assert len(back) == 1 and back[0].image is None and back[0].amount == 400

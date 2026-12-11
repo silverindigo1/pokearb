@@ -5,8 +5,8 @@
 {% set deal = in_stock and product.discount_pct is not none and product.discount_pct >= 5 %}
 <li class="card{% if not in_stock %} is-out{% endif %}">
   <a class="card-link" href="{{ root }}produkt/{{ product.key }}.html">
-    <span class="card-art">
-      {% include "_box.html" %}
+    <span class="card-art{% if show_images and product.image %} has-shot{% endif %}">
+      {% include "_art.html" %}
       <span class="lang-chip lang-{{ product.language.value }}" title="{{ product.language.label_da }}">{{ box_art(product).lang }}</span>
     </span>
     <span class="plabel{% if deal %} is-deal{% endif %}">

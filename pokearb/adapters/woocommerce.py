@@ -82,10 +82,14 @@ class WooCommerceAdapter(ShopAdapter):
         if product.get("is_purchasable") is False:
             in_stock = False
 
+        images = product.get("images") or []
+        first = images[0] if images and isinstance(images[0], dict) else {}
+
         return self.make_offer(
             title=title,
             url=url,
             amount=amount,
             in_stock=bool(in_stock),
             currency=prices.get("currency_code") or self.shop.currency,
+            image=first.get("thumbnail") or first.get("src"),
         )

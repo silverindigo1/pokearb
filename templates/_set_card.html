@@ -2,7 +2,7 @@
 {% set product = group.lead %}
 <li class="card card-set">
   <a class="card-link" href="{{ root }}saet/{{ group.slug }}.html">
-    <span class="card-art">{% include "_box.html" %}</span>
+    <span class="card-art{% if show_images and product.image %} has-shot{% endif %}">{% include "_art.html" %}</span>
     <span class="plabel">
       {% if group.from_total %}<span class="plabel-from">fra</span> <span class="plabel-price">{{ group.from_total | dkk }}</span>
       {% else %}<span class="plabel-price plabel-none">udsolgt</span>{% endif %}
