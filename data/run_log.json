@@ -5,21 +5,21 @@
    "shop": "matraws",
    "name": "Matraws",
    "status": "ok",
-   "count": 2320,
+   "count": 2331,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "musenogslottet",
    "name": "Musen og Slottet",
    "status": "ok",
-   "count": 2287,
+   "count": 2288,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "pocketmonster",
    "name": "Pocket Monster",
    "status": "ok",
-   "count": 4314,
+   "count": 4336,
    "captured_at": "2026-12-16"
   },
   {
@@ -33,7 +33,7 @@
    "shop": "tcgviert",
    "name": "TCGViert",
    "status": "ok",
-   "count": 1029,
+   "count": 1027,
    "captured_at": "2026-12-16"
   },
   {
@@ -55,21 +55,21 @@
    "shop": "tcgreus",
    "name": "TcgReus",
    "status": "ok",
-   "count": 619,
+   "count": 623,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "thetcgplug",
    "name": "The TCG Plug",
    "status": "ok",
-   "count": 250,
+   "count": 259,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "poketalk",
    "name": "PokeTalk",
    "status": "ok",
-   "count": 1004,
+   "count": 1021,
    "captured_at": "2026-12-16"
   },
   {
@@ -83,28 +83,28 @@
    "shop": "mtgwebshop",
    "name": "MtgwebshopDK",
    "status": "ok",
-   "count": 2007,
+   "count": 2008,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "rogerz",
    "name": "Rogerz",
    "status": "ok",
-   "count": 8399,
+   "count": 8372,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "sealedcardzz",
    "name": "SealedCardzz",
    "status": "ok",
-   "count": 146,
+   "count": 147,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "yonko",
    "name": "Yonko TCG",
    "status": "ok",
-   "count": 1058,
+   "count": 1059,
    "captured_at": "2026-12-16"
   },
   {
@@ -118,7 +118,7 @@
    "shop": "lichcards",
    "name": "Lichcards",
    "status": "ok",
-   "count": 467,
+   "count": 472,
    "captured_at": "2026-12-16"
   },
   {
@@ -153,14 +153,14 @@
    "shop": "pokemillon",
    "name": "Pokemillon",
    "status": "ok",
-   "count": 1921,
+   "count": 1920,
    "captured_at": "2026-12-16"
   },
   {
    "shop": "baruzcard",
    "name": "BaruZcard",
    "status": "ok",
-   "count": 2398,
+   "count": 2399,
    "captured_at": "2026-12-16"
   },
   {
@@ -230,7 +230,7 @@
    "shop": "feenturm",
    "name": "Feenturm",
    "status": "ok",
-   "count": 195,
+   "count": 196,
    "captured_at": "2026-12-16"
   },
   {
@@ -244,7 +244,7 @@
    "shop": "pokefamily",
    "name": "PokeFamily",
    "status": "ok",
-   "count": 234,
+   "count": 235,
    "captured_at": "2026-12-16"
   },
   {
@@ -307,7 +307,7 @@
    "shop": "spilforsyningen",
    "name": "Spilforsyningen",
    "status": "ok",
-   "count": 390,
+   "count": 391,
    "captured_at": "2026-12-16"
   },
   {
@@ -390,24 +390,24 @@
   }
  ],
  "stats": {
-  "accepted": 3225,
-  "rejected": 39611,
-  "unmatched_set": 846,
+  "accepted": 3224,
+  "rejected": 39658,
+  "unmatched_set": 848,
   "no_rate": 0,
   "rejection_breakdown": {
-   "ikke en af de fem produkttyper": 13463,
-   "enkeltkort (kortnummer i titlen)": 7009,
-   "andet kortspil": 4541,
-   "gradet kort (psa 10)": 2309,
-   "gradet kort (psa)": 1918,
+   "ikke en af de fem produkttyper": 13462,
+   "enkeltkort (kortnummer i titlen)": 7027,
+   "andet kortspil": 4544,
+   "gradet kort (psa 10)": 2311,
+   "gradet kort (psa)": 1937,
    "ikke identificeret som Pokemon": 943,
    "tilbehoer (sleeves)": 848,
-   "anden produkttype (blister)": 844,
+   "anden produkttype (blister)": 845,
    "tilbehoer (funko)": 627,
-   "anden produkttype (tin)": 605,
-   "tilbehoer (binder)": 544,
+   "anden produkttype (tin)": 608,
+   "tilbehoer (binder)": 545,
    "anden produkttype (mini tin)": 480,
-   "tilbehoer (bamse)": 374,
+   "tilbehoer (bamse)": 371,
    "anden produkttype (checklane)": 356,
    "gradet kort (cgc)": 331,
    "tilbehoer (deck box)": 272,
